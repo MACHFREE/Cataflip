@@ -1,4 +1,4 @@
-# Copyright (C) ---Put here your own copyright and developer email---
+# Copyright (C) 2026 JOSE ARMANDO MACHUCA
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -16,39 +16,121 @@
 #
 # Generic
 #
-
-# Module label 'ModuleMyModuleName'
-ModuleMyModuleName = MyModule
-# Module description 'ModuleMyModuleDesc'
-ModuleMyModuleDesc = MyModule description
-
-#
-# Admin page
-#
-MyModuleSetup = MyModule setup
-Settings = Settings
-MyModuleSetupPage = MyModule setup page
-MYMODULE_MYPARAM1 = My param 1
-MYMODULE_MYPARAM1Tooltip = My param 1 tooltip
-MYMODULE_MYPARAM2=My param 2
-MYMODULE_MYPARAM2Tooltip=My param 2 tooltip
-
+ModuleCataflipName = Cataflip - Catálogo Digital
+ModuleCataflipDesc = Generador de catálogos digitales interactivos a partir de los productos de Dolibarr
+CataflipSetup = Configuración de Cataflip
+CataflipSetupPage = Configuración técnica del módulo Cataflip
 
 #
-# About page
+# Setup - API & Access
 #
-About = About
-MyModuleAbout = About MyModule
-MyModuleAboutPage = MyModule about page
+CataflipAPIAccess = API y Acceso Público
+CataflipAPIUser = Usuario de API
+CataflipAPIToken = Token de API
+CataflipAPITokenPlaceholder = Pegue aquí el token o genere uno nuevo
+CataflipGenerateToken = Generar Token
+CataflipUserNoToken = Este usuario no tiene token de API generado. Genere uno desde su ficha de usuario.
+TokenGenerated = Token generado correctamente
+CataflipPublicURL = URL pública del catálogo
+CataflipPublicEnabled = Acceso público al catálogo
+CataflipPublicActive = Catálogo visible para clientes
+CataflipPublicMaintenance = Catálogo en mantenimiento
+CataflipOpenCatalog = Abrir catálogo
 
 #
-# Sample page
+# Setup - Diagnostic
 #
-MyModuleArea = Home MyModule
-MyPageName = My page name
+CataflipDiagnostic = Diagnóstico del Sistema
+CataflipInstalled = Instalado
+CataflipNotInstalled = No instalado
+CataflipAvailable = Disponible
+CataflipNotAvailable = No disponible
+CataflipDetected = detectado
+CataflipPHPPremium = Compatible con todas las funcionalidades (incluido Chrome Headless)
+CataflipPHPStandard = Compatible. Para calidad editorial de PDF, actualice a PHP 8.1+
+CataflipPDFStandard = Motor PDF estándar
+CataflipPDFPremium = Motor PDF editorial
+CataflipPDFMerge = Merge de PDFs
+CataflipFlipbook = Flipbook web interactivo
+CataflipMPDFDesc = Genera PDFs con calidad estándar. Funciona en cualquier servidor PHP 7.4+
+CataflipFPDIDesc = Permite unir páginas estáticas (portada, separadores) con páginas dinámicas en un solo PDF
+CataflipChromeActive = Motor editorial activo. Soporte completo de CSS3, HTML5 y diseño avanzado
+CataflipChromeNeedLib = Chrome detectado pero falta la librería PHP. Ejecute: composer require spiritix/php-chrome-html2pdf
+CataflipChromeNeedInstall = PHP compatible pero Chrome/Chromium no está instalado en el servidor
+CataflipChromeRequirements = Requiere PHP 8.1+ y Chrome/Chromium instalado en el servidor
+CataflipStPageFlipDesc = Librería JavaScript para el efecto de paso de página en el catálogo web
 
 #
-# Sample widget
+# Setup - PDF Engine
 #
-MyWidget = My widget
-MyWidgetDescription = My widget description
+CataflipPDFEngine = Motor de PDF Activo
+CataflipEngineActive = Motor activo
+CataflipQuality = Calidad de exportación
+CataflipQualityEditorial = Editorial (Alta)
+CataflipQualityStandard = Estándar
+CataflipEngineEditorialDesc = Chrome Headless genera PDFs con soporte completo de CSS3, gradientes, sombras y diseño editorial profesional.
+CataflipEngineStandardDesc = mPDF genera PDFs funcionales con soporte básico de CSS. Para calidad editorial, instale Chrome Headless.
+CataflipEngineNone = Sin motor de PDF disponible
+CataflipEngineNoneDesc = No se detectó ningún motor de PDF. Ejecute 'composer install' en la carpeta del módulo.
+CataflipMissingLibraries = Faltan librerías necesarias. Ejecute los siguientes comandos en el servidor:
+
+#
+# Menu
+#
+CataflipCatalog = Catálogo
+CataflipView = Vista Catálogo
+CataflipConfCatalog = Conf. Catálogo
+CataflipConfPages = Conf. Páginas
+
+#
+# Conf Catalog - General
+#
+CataflipGeneralConfig = Configuración General del Catálogo
+CataflipCatalogTitle = Título del catálogo
+CataflipCatalogTitlePlaceholder = Ej: Catálogo 2025
+CataflipCatalogLogo = Logo del catálogo
+CataflipProductsPerPage = Productos por página (por defecto)
+CataflipProducts = productos
+CataflipContactInfo = Datos de contacto
+CataflipContactInfoPlaceholder = Teléfono, email, web, WhatsApp... (se muestra en footer y contraportada)
+
+#
+# Conf Catalog - Categories
+#
+CataflipCategoryConfig = Categorías del Catálogo
+CataflipSubcategories = Subcategorías
+CataflipOrder = Orden
+CataflipLayout = Layout
+CataflipLayoutGrid4 = Grilla 4 productos
+CataflipLayoutGrid6 = Grilla 6 productos
+CataflipLayoutGrid8 = Grilla 8 productos
+CataflipLayoutDetail = Ficha detallada
+CataflipSeparatorImage = Imagen Separador
+CataflipActive = Activo
+CataflipNoCategories = No hay categorías de productos configuradas. Cree categorías desde Productos > Etiquetas/Categorías.
+NoColor = Sin color asignado
+
+#
+# Conf Pages
+#
+CataflipPagesConfig = Configuración de Páginas
+CataflipPageType = Tipo de página
+CataflipPageLabel = Nombre
+CataflipPageImage = Imagen
+CataflipPagePosition = Posición
+CataflipPagePositionBefore = Antes de los productos
+CataflipPagePositionAfter = Después de los productos
+CataflipPageCover = Portada
+CataflipPageAbout = Quiénes Somos
+CataflipPageBackCover = Contraportada
+CataflipPageCustom = Página personalizada
+CataflipNoPages = No hay páginas configuradas
+
+#
+# Catalog View
+#
+CataflipPreview = Vista previa del Catálogo
+CataflipGeneratePDF = Generar PDF
+CataflipPDFGenerated = PDF generado correctamente
+CataflipPDFError = Error al generar el PDF
+CataflipMaintenanceMessage = Nuestro catálogo está en mantenimiento. Vuelve pronto.

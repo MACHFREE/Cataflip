@@ -83,7 +83,7 @@ class modCataflip extends DolibarrModules
 		// If file is in theme/yourtheme/img directory under name object_pictovalue.png, use this->picto='pictovalue'
 		// If file is in module/img directory under name object_pictovalue.png, use this->picto='pictovalue@module'
 		// To use a supported fa-xxx css style of font awesome, use this->picto='xxx'
-		$this->picto = 'fa-file-o';
+		$this->picto = 'fa-book-open';
 
 		// Define some features supported by module (triggers, login, substitutions, menus, css, etc...)
 		$this->module_parts = array(
@@ -281,15 +281,15 @@ class modCataflip extends DolibarrModules
 		$this->rights[$r][5] = 'read';
 		$r++;
 		$this->rights[$r][0] = $this->numero . sprintf('%02d', (0 * 10) + 1 + 1);
-		$this->rights[$r][1] = 'Create/Update Cataflip object of Cataflip';
+		$this->rights[$r][1] = 'Update Cataflip object of Cataflip';
 		$this->rights[$r][4] = 'cataflip';
 		$this->rights[$r][5] = 'write';
 		$r++;
-		$this->rights[$r][0] = $this->numero . sprintf('%02d', (0 * 10) + 2 + 1);
-		$this->rights[$r][1] = 'Delete Cataflip object of Cataflip';
-		$this->rights[$r][4] = 'cataflip';
-		$this->rights[$r][5] = 'delete';
-		$r++;
+		// $this->rights[$r][0] = $this->numero . sprintf('%02d', (0 * 10) + 2 + 1);
+		// $this->rights[$r][1] = 'Delete Cataflip object of Cataflip';
+		// $this->rights[$r][4] = 'cataflip';
+		// $this->rights[$r][5] = 'delete';
+		// $r++;
 		
 		/* END MODULEBUILDER PERMISSIONS */
 
@@ -298,21 +298,21 @@ class modCataflip extends DolibarrModules
 		$r = 0;
 		// Add here entries to declare new menus
 		/* BEGIN MODULEBUILDER TOPMENU */
-		$this->menu[$r++] = array(
-			'fk_menu'=>'', // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
-			'type'=>'top', // This is a Top menu entry
-			'titre'=>'ModuleCataflipName',
-			'prefix' => img_picto('', $this->picto, 'class="pictofixedwidth valignmiddle"'),
-			'mainmenu'=>'cataflip',
-			'leftmenu'=>'',
-			'url'=>'/cataflip/cataflipindex.php',
-			'langs'=>'cataflip@cataflip', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
-			'position'=>1000 + $r,
-			'enabled'=>'isModEnabled("cataflip")', // Define condition to show or hide menu entry. Use 'isModEnabled("cataflip")' if entry must be visible if module is enabled.
-			'perms'=>'1', // Use 'perms'=>'$user->hasRight("cataflip", "cataflip", "read")' if you want your menu with a permission rules
-			'target'=>'',
-			'user'=>2, // 0=Menu for internal users, 1=external users, 2=both
-		);
+		// $this->menu[$r++] = array(
+		// 	'fk_menu'=>'', // '' if this is a top menu. For left menu, use 'fk_mainmenu=xxx' or 'fk_mainmenu=xxx,fk_leftmenu=yyy' where xxx is mainmenucode and yyy is a leftmenucode
+		// 	'type'=>'top', // This is a Top menu entry
+		// 	'titre'=>'ModuleCataflipName',
+		// 	'prefix' => img_picto('', $this->picto, 'class="pictofixedwidth valignmiddle"'),
+		// 	'mainmenu'=>'cataflip',
+		// 	'leftmenu'=>'',
+		// 	'url'=>'/cataflip/cataflipindex.php',
+		// 	'langs'=>'cataflip@cataflip', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
+		// 	'position'=>1000 + $r,
+		// 	'enabled'=>'isModEnabled("cataflip")', // Define condition to show or hide menu entry. Use 'isModEnabled("cataflip")' if entry must be visible if module is enabled.
+		// 	'perms'=>'1', // Use 'perms'=>'$user->hasRight("cataflip", "cataflip", "read")' if you want your menu with a permission rules
+		// 	'target'=>'',
+		// 	'user'=>2, // 0=Menu for internal users, 1=external users, 2=both
+		// );
 		/* END MODULEBUILDER TOPMENU */
 		/* BEGIN MODULEBUILDER LEFTMENU MYOBJECT */
 		/*
@@ -361,14 +361,15 @@ class modCataflip extends DolibarrModules
 		);
 		*/
 		/*LEFTMENU CATAFLIP*/
+
 		$this->menu[$r++]=array(
-			'fk_menu'=>'fk_mainmenu=cataflip',
+			'fk_menu'=>'fk_mainmenu=products',
 			'type'=>'left',
-			'titre'=>'Cataflip',
+			'titre'=>'CataflipCatalog',
 			'prefix' => img_picto('', $this->picto, 'class="paddingright pictofixedwidth valignmiddle"'),
-			'mainmenu'=>'cataflip',
+			'mainmenu'=>'products',
 			'leftmenu'=>'cataflip',
-			'url'=>'/cataflip/cataflip_list.php',
+			'url'=>'',
 			'langs'=>'cataflip@cataflip',
 			'position'=>1000+$r,
 			'enabled'=>'isModEnabled("cataflip")',
@@ -376,13 +377,14 @@ class modCataflip extends DolibarrModules
 			'target'=>'',
 			'user'=>2,
 		);
+
         $this->menu[$r++]=array(
-            'fk_menu'=>'fk_mainmenu=cataflip,fk_leftmenu=cataflip',
+            'fk_menu'=>'fk_mainmenu=products,fk_leftmenu=cataflip',
             'type'=>'left',
-            'titre'=>'List Cataflip',
-            'mainmenu'=>'cataflip',
+            'titre'=>'CataflipView',
+            'mainmenu'=>'products',
             'leftmenu'=>'cataflip_cataflip_list',
-            'url'=>'/cataflip/cataflip_list.php',
+            'url'=>'/cataflip/cataflipindex.php',
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
             'enabled'=>'isModEnabled("cataflip")',
@@ -391,12 +393,12 @@ class modCataflip extends DolibarrModules
             'user'=>2,
         );
         $this->menu[$r++]=array(
-            'fk_menu'=>'fk_mainmenu=cataflip,fk_leftmenu=cataflip',
+            'fk_menu'=>'fk_mainmenu=products,fk_leftmenu=cataflip',
             'type'=>'left',
-            'titre'=>'New Cataflip',
-            'mainmenu'=>'cataflip',
+            'titre'=>'CataflipConfCatalog',
+            'mainmenu'=>'products',
             'leftmenu'=>'cataflip_cataflip_new',
-            'url'=>'/cataflip/cataflip_card.php?action=create',
+            'url'=>'/cataflip/cataflip_conf.php',
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
             'enabled'=>'isModEnabled("cataflip")',
@@ -404,6 +406,22 @@ class modCataflip extends DolibarrModules
             'target'=>'',
             'user'=>2
         );
+
+		 $this->menu[$r++]=array(
+            'fk_menu'=>'fk_mainmenu=products,fk_leftmenu=cataflip',
+            'type'=>'left',
+            'titre'=>'CataflipConfPages',
+            'mainmenu'=>'products',
+            'leftmenu'=>'cataflip_cataflip_new',
+            'url'=>'/cataflip/cataflip_pages.php',
+            'langs'=>'cataflip@cataflip',
+            'position'=>1000+$r,
+            'enabled'=>'isModEnabled("cataflip")',
+			'perms'=>'$user->hasRight("cataflip", "cataflip", "write")',
+            'target'=>'',
+            'user'=>2
+        );
+
 
 		/*END LEFTMENU CATAFLIP*/
 		/* END MODULEBUILDER LEFTMENU MYOBJECT */

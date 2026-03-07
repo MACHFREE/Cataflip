@@ -19,17 +19,18 @@
 /**
  * \file    cataflip/admin/setup.php
  * \ingroup cataflip
- * \brief   Cataflip setup page.
+ * \brief   Cataflip setup page - Technical configuration.
  */
 
 // Load Dolibarr environment
 $res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
 if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
 	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
 }
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME']; $tmp2 = realpath(__FILE__); $i = strlen($tmp) - 1; $j = strlen($tmp2) - 1;
+$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
+$tmp2 = realpath(__FILE__);
+$i = strlen($tmp) - 1;
+$j = strlen($tmp2) - 1;
 while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
 	$i--;
 	$j--;
@@ -40,7 +41,6 @@ if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/main.inc.php")) {
 if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php")) {
 	$res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
 }
-// Try main.inc.php using relative path
 if (!$res && file_exists("../../main.inc.php")) {
 	$res = @include "../../main.inc.php";
 }
@@ -51,20 +51,20 @@ if (!$res) {
 	die("Include of main fails");
 }
 
-global $langs, $user;
+global $langs, $user, $conf, $db;
 
 // Libraries
 require_once DOL_DOCUMENT_ROOT."/core/lib/admin.lib.php";
+require_once DOL_DOCUMENT_ROOT."/core/class/html.form.class.php";
 require_once '../lib/cataflip.lib.php';
-//require_once "../class/myclass.class.php";
 
 // Translations
 $langs->loadLangs(array("admin", "cataflip@cataflip"));
 
-// Initialize technical object to manage hooks of page. Note that conf->hooks_modules contains array of hook context
+// Initialize hooks
 $hookmanager->initHooks(array('cataflipsetup', 'globalsetup'));
 
-// Access control
+// Access control - Only admin
 if (!$user->admin) {
 	accessforbidden();
 }
@@ -72,209 +72,36 @@ if (!$user->admin) {
 // Parameters
 $action = GETPOST('action', 'aZ09');
 $backtopage = GETPOST('backtopage', 'alpha');
-$modulepart = GETPOST('modulepart', 'aZ09');	// Used by actions_setmoduleoptions.inc.php
-
-$value = GETPOST('value', 'alpha');
-$label = GETPOST('label', 'alpha');
-$scandir = GETPOST('scan_dir', 'alpha');
-$type = 'myobject';
-
 
 $error = 0;
-$setupnotempty = 0;
-
-// Set this to 1 to use the factory to manage constants. Warning, the generated module will be compatible with version v15+ only
-$useFormSetup = 1;
-
-if (!class_exists('FormSetup')) {
-	require_once DOL_DOCUMENT_ROOT.'/core/class/html.formsetup.class.php';
-}
-$formSetup = new FormSetup($db);
-
-
-// Enter here all parameters in your setup page
-
-// Setup conf for selection of an URL
-$item = $formSetup->newItem('CATAFLIP_MYPARAM1');
-$item->fieldOverride = (empty($_SERVER['HTTPS']) ? 'http://' : 'https://') . $_SERVER['HTTP_HOST'];
-$item->cssClass = 'minwidth500';
-
-// Setup conf for selection of a simple string input
-$item = $formSetup->newItem('CATAFLIP_MYPARAM2');
-$item->defaultFieldValue = 'default value';
-
-// Setup conf for selection of a simple textarea input but we replace the text of field title
-$item = $formSetup->newItem('CATAFLIP_MYPARAM3');
-$item->nameText = $item->getNameText().' more html text ';
-
-// Setup conf for a selection of a thirdparty
-$item = $formSetup->newItem('CATAFLIP_MYPARAM4');
-$item->setAsThirdpartyType();
-
-// Setup conf for a selection of a boolean
-$formSetup->newItem('CATAFLIP_MYPARAM5')->setAsYesNo();
-
-// Setup conf for a selection of an email template of type thirdparty
-$formSetup->newItem('CATAFLIP_MYPARAM6')->setAsEmailTemplate('thirdparty');
-
-// Setup conf for a selection of a secured key
-//$formSetup->newItem('CATAFLIP_MYPARAM7')->setAsSecureKey();
-
-// Setup conf for a selection of a product
-$formSetup->newItem('CATAFLIP_MYPARAM8')->setAsProduct();
-
-// Add a title for a new section
-$formSetup->newItem('NewSection')->setAsTitle();
-
-$TField = array(
-	'test01' => $langs->trans('test01'),
-	'test02' => $langs->trans('test02'),
-	'test03' => $langs->trans('test03'),
-	'test04' => $langs->trans('test04'),
-	'test05' => $langs->trans('test05'),
-	'test06' => $langs->trans('test06'),
-);
-
-// Setup conf for a simple combo list
-$formSetup->newItem('CATAFLIP_MYPARAM9')->setAsSelect($TField);
-
-// Setup conf for a multiselect combo list
-$item = $formSetup->newItem('CATAFLIP_MYPARAM10');
-$item->setAsMultiSelect($TField);
-$item->helpText = $langs->transnoentities('CATAFLIP_MYPARAM10');
-
-
-
-// Setup conf CATAFLIP_MYPARAM10
-$item = $formSetup->newItem('CATAFLIP_MYPARAM10');
-$item->setAsColor();
-$item->defaultFieldValue = '#FF0000';
-$item->nameText = $item->getNameText().' more html text ';
-$item->fieldInputOverride = '';
-$item->helpText = $langs->transnoentities('AnHelpMessage');
-//$item->fieldValue = '';
-//$item->fieldAttr = array() ; // fields attribute only for compatible fields like input text
-//$item->fieldOverride = false; // set this var to override field output will override $fieldInputOverride and $fieldOutputOverride too
-//$item->fieldInputOverride = false; // set this var to override field input
-//$item->fieldOutputOverride = false; // set this var to override field output
-
-
-$setupnotempty += count($formSetup->items);
-
-
-$dirmodels = array_merge(array('/'), (array) $conf->modules_parts['models']);
 
 
 /*
  * Actions
  */
 
-// For retrocompatibility Dolibarr < 15.0
-if (versioncompare(explode('.', DOL_VERSION), array(15)) < 0 && $action == 'update' && !empty($user->admin)) {
-	$formSetup->saveConfFromPost();
-}
+if ($action == 'update' && !empty($user->admin)) {
+	// Save API User
+	$api_user = GETPOST('CATAFLIP_API_USER', 'int');
+	dolibarr_set_const($db, 'CATAFLIP_API_USER', $api_user, 'chaine', 0, '', $conf->entity);
 
-include DOL_DOCUMENT_ROOT.'/core/actions_setmoduleoptions.inc.php';
 
-if ($action == 'updateMask') {
-	$maskconst = GETPOST('maskconst', 'aZ09');
-	$maskvalue = GETPOST('maskvalue', 'alpha');
+	// Save public URL
+	$public_url = GETPOST('CATAFLIP_PUBLIC_URL', 'alpha');
+	// Remove trailing slash
+	$public_url = rtrim($public_url, '/');
+	dolibarr_set_const($db, 'CATAFLIP_PUBLIC_URL', $public_url, 'chaine', 0, '', $conf->entity);
 
-	if ($maskconst && preg_match('/_MASK$/', $maskconst)) {
-		$res = dolibarr_set_const($db, $maskconst, $maskvalue, 'chaine', 0, '', $conf->entity);
-		if (!($res > 0)) {
-			$error++;
-		}
-	}
+	// Save public access enabled/disabled
+	$public_enabled = GETPOST('CATAFLIP_PUBLIC_ENABLED', 'int');
+	dolibarr_set_const($db, 'CATAFLIP_PUBLIC_ENABLED', $public_enabled, 'chaine', 0, '', $conf->entity);
 
 	if (!$error) {
 		setEventMessages($langs->trans("SetupSaved"), null, 'mesgs');
 	} else {
 		setEventMessages($langs->trans("Error"), null, 'errors');
 	}
-} elseif ($action == 'specimen') {
-	$modele = GETPOST('module', 'alpha');
-	$tmpobjectkey = GETPOST('object');
-
-	$tmpobject = new $tmpobjectkey($db);
-	$tmpobject->initAsSpecimen();
-
-	// Search template files
-	$file = '';
-	$classname = '';
-	$filefound = 0;
-	$dirmodels = array_merge(array('/'), (array) $conf->modules_parts['models']);
-	foreach ($dirmodels as $reldir) {
-		$file = dol_buildpath($reldir."core/modules/cataflip/doc/pdf_".$modele."_".strtolower($tmpobjectkey).".modules.php", 0);
-		if (file_exists($file)) {
-			$filefound = 1;
-			$classname = "pdf_".$modele."_".strtolower($tmpobjectkey);
-			break;
-		}
-	}
-
-	if ($filefound) {
-		require_once $file;
-
-		$module = new $classname($db);
-
-		if ($module->write_file($tmpobject, $langs) > 0) {
-			header("Location: ".DOL_URL_ROOT."/document.php?modulepart=cataflip-".strtolower($tmpobjectkey)."&file=SPECIMEN.pdf");
-			return;
-		} else {
-			setEventMessages($module->error, null, 'errors');
-			dol_syslog($module->error, LOG_ERR);
-		}
-	} else {
-		setEventMessages($langs->trans("ErrorModuleNotFound"), null, 'errors');
-		dol_syslog($langs->trans("ErrorModuleNotFound"), LOG_ERR);
-	}
-} elseif ($action == 'setmod') {
-	// TODO Check if numbering module chosen can be activated by calling method canBeActivated
-	$tmpobjectkey = GETPOST('object');
-	if (!empty($tmpobjectkey)) {
-		$constforval = 'CATAFLIP_'.strtoupper($tmpobjectkey)."_ADDON";
-		dolibarr_set_const($db, $constforval, $value, 'chaine', 0, '', $conf->entity);
-	}
-} elseif ($action == 'set') {
-	// Activate a model
-	$ret = addDocumentModel($value, $type, $label, $scandir);
-} elseif ($action == 'del') {
-	$ret = delDocumentModel($value, $type);
-	if ($ret > 0) {
-		$tmpobjectkey = GETPOST('object');
-		if (!empty($tmpobjectkey)) {
-			$constforval = 'CATAFLIP_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
-			if (getDolGlobalString($constforval) == "$value") {
-				dolibarr_del_const($db, $constforval, $conf->entity);
-			}
-		}
-	}
-} elseif ($action == 'setdoc') {
-	// Set or unset default model
-	$tmpobjectkey = GETPOST('object');
-	if (!empty($tmpobjectkey)) {
-		$constforval = 'CATAFLIP_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
-		if (dolibarr_set_const($db, $constforval, $value, 'chaine', 0, '', $conf->entity)) {
-			// The constant that was read before the new set
-			// We therefore requires a variable to have a coherent view
-			$conf->global->{$constforval} = $value;
-		}
-
-		// We disable/enable the document template (into llx_document_model table)
-		$ret = delDocumentModel($value, $type);
-		if ($ret > 0) {
-			$ret = addDocumentModel($value, $type, $label, $scandir);
-		}
-	}
-} elseif ($action == 'unsetdoc') {
-	$tmpobjectkey = GETPOST('object');
-	if (!empty($tmpobjectkey)) {
-		$constforval = 'CATAFLIP_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
-		dolibarr_del_const($db, $constforval, $conf->entity);
-	}
 }
-
 
 
 /*
@@ -283,302 +110,233 @@ if ($action == 'updateMask') {
 
 $form = new Form($db);
 
-$help_url = '';
 $page_name = "CataflipSetup";
+$help_url = '';
 
 llxHeader('', $langs->trans($page_name), $help_url, '', 0, 0, '', '', '', 'mod-cataflip page-admin');
 
 // Subheader
 $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1').'">'.$langs->trans("BackToModuleList").'</a>';
-
 print load_fiche_titre($langs->trans($page_name), $linkback, 'title_setup');
 
-// Configuration header
+// Configuration header tabs
 $head = cataflipAdminPrepareHead();
 print dol_get_fiche_head($head, 'settings', $langs->trans($page_name), -1, "cataflip@cataflip");
 
-// Setup page goes here
-echo '<span class="opacitymedium">'.$langs->trans("CataflipSetupPage").'</span><br><br>';
+
+// ============================================================
+// SECTION 1: API & PUBLIC ACCESS
+// ============================================================
+print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
+print '<input type="hidden" name="token" value="'.newToken().'">';
+print '<input type="hidden" name="action" value="update">';
+
+print load_fiche_titre($langs->trans("CataflipAPIAccess"), '', '');
+
+print '<table class="noborder centpercent">';
+print '<tr class="liste_titre">';
+print '<td class="titlefield">'.$langs->trans("Parameter").'</td>';
+print '<td>'.$langs->trans("Value").'</td>';
+print '<td class="center" width="100">'.$langs->trans("Action").'</td>';
+print '</tr>';
+
+// API User + Token
+$current_api_user = getDolGlobalString('CATAFLIP_API_USER', '');
+print '<tr class="oddeven">';
+print '<td>'.$langs->trans("CataflipAPIUser").'</td>';
+print '<td>';
+print $form->select_dolusers($current_api_user, 'CATAFLIP_API_USER', 1, null, 0, '', '', $conf->entity, 0, 0, '', 0, '', 'flat minwidth300');
+// Show token of selected user
+if (!empty($current_api_user)) {
+	$tmpuser = new User($db);
+	$tmpuser->fetch($current_api_user);
+	$api_token = $tmpuser->api_key;
+	print '<br><br><strong>'.$langs->trans("CataflipAPIToken").':</strong> ';
+	if (!empty($api_token)) {
+		print '<code>'.$api_token.'</code>';
+	} else {
+		print '<span class="warning">'.$langs->trans("CataflipUserNoToken").'</span>';
+	}
+}
+print '</td>';
+print '<td class="center"></td>';
+print '</tr>';
+
+// Public URL
+$default_url = (empty($_SERVER['HTTPS']) ? 'http://' : 'https://').$_SERVER['HTTP_HOST'].'/custom/cataflip/public/catalog.php';
+$current_url = getDolGlobalString('CATAFLIP_PUBLIC_URL', $default_url);
+print '<tr class="oddeven">';
+print '<td>'.$langs->trans("CataflipPublicURL").'</td>';
+print '<td>';
+print '<input type="text" class="flat minwidth500" name="CATAFLIP_PUBLIC_URL" value="'.$current_url.'">';
+print '</td>';
+print '<td class="center">';
+if (!empty($current_url) && getDolGlobalString('CATAFLIP_PUBLIC_ENABLED')) {
+	print '<a href="'.$current_url.'" target="_blank" class="butAction butActionSmall">'.$langs->trans("CataflipOpenCatalog").'</a>';
+}
+print '</td>';
+print '</tr>';
+
+// Enable/Disable public access
+$public_enabled = getDolGlobalString('CATAFLIP_PUBLIC_ENABLED', '0');
+print '<tr class="oddeven">';
+print '<td>'.$langs->trans("CataflipPublicEnabled").'</td>';
+print '<td>';
+print '<select name="CATAFLIP_PUBLIC_ENABLED" class="flat">';
+print '<option value="1"'.($public_enabled ? ' selected' : '').'>'.$langs->trans("Yes").' - '.$langs->trans("CataflipPublicActive").'</option>';
+print '<option value="0"'.(!$public_enabled ? ' selected' : '').'>'.$langs->trans("No").' - '.$langs->trans("CataflipPublicMaintenance").'</option>';
+print '</select>';
+print '</td>';
+print '<td class="center"></td>';
+print '</tr>';
+
+print '</table>';
+
+print '<div class="center">';
+print '<input class="button button-save" type="submit" value="'.$langs->trans("Save").'">';
+print '</div>';
+
+print '</form>';
+
+print '<br>';
 
 
-if ($action == 'edit') {
-	print $formSetup->generateOutput(true);
-	print '<br>';
-} elseif (!empty($formSetup->items)) {
-	print $formSetup->generateOutput();
-	print '<div class="tabsAction">';
-	print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?action=edit&token='.newToken().'">'.$langs->trans("Modify").'</a>';
-	print '</div>';
+// ============================================================
+// SECTION 2: SYSTEM DIAGNOSTIC
+// ============================================================
+print load_fiche_titre($langs->trans("CataflipDiagnostic"), '', '');
+
+print '<table class="noborder centpercent">';
+print '<tr class="liste_titre">';
+print '<td class="titlefield">'.$langs->trans("Component").'</td>';
+print '<td>'.$langs->trans("Status").'</td>';
+print '<td>'.$langs->trans("Detail").'</td>';
+print '</tr>';
+
+// PHP Version
+$php_version = phpversion();
+$php_ok = version_compare($php_version, '7.4.0', '>=');
+$php_premium = version_compare($php_version, '8.1.0', '>=');
+print '<tr class="oddeven">';
+print '<td><strong>PHP</strong></td>';
+print '<td>'.($php_ok ? '<span class="badge badge-status4">&#10003; '.$php_version.'</span>' : '<span class="badge badge-status8">&#10007; '.$php_version.'</span>').'</td>';
+print '<td>'.($php_premium ? $langs->trans("CataflipPHPPremium") : $langs->trans("CataflipPHPStandard")).'</td>';
+print '</tr>';
+
+// mPDF
+$mpdf_available = class_exists('Mpdf\\Mpdf') || file_exists(dirname(__FILE__).'/../vendor/mpdf/mpdf/src/Mpdf.php');
+if (!$mpdf_available && file_exists(dirname(__FILE__).'/../vendor/autoload.php')) {
+	require_once dirname(__FILE__).'/../vendor/autoload.php';
+	$mpdf_available = class_exists('Mpdf\\Mpdf');
+}
+$mpdf_version = '';
+if ($mpdf_available) {
+	$composer_lock = dirname(__FILE__).'/../composer.lock';
+	if (file_exists($composer_lock)) {
+		$lock_content = json_decode(file_get_contents($composer_lock), true);
+		if (!empty($lock_content['packages'])) {
+			foreach ($lock_content['packages'] as $pkg) {
+				if ($pkg['name'] === 'mpdf/mpdf') {
+					$mpdf_version = $pkg['version'];
+					break;
+				}
+			}
+		}
+	}
+}
+print '<tr class="oddeven">';
+print '<td><strong>mPDF</strong> <em>('.$langs->trans("CataflipPDFStandard").')</em></td>';
+print '<td>'.($mpdf_available ? '<span class="badge badge-status4">&#10003; '.$langs->trans("CataflipInstalled").($mpdf_version ? ' '.$mpdf_version : '').'</span>' : '<span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotInstalled").'</span>').'</td>';
+print '<td>'.$langs->trans("CataflipMPDFDesc").'</td>';
+print '</tr>';
+
+// FPDI
+$fpdi_available = class_exists('setasign\\Fpdi\\Fpdi') || file_exists(dirname(__FILE__).'/../vendor/setasign/fpdi/src/Fpdi.php');
+if (!$fpdi_available && file_exists(dirname(__FILE__).'/../vendor/autoload.php')) {
+	$fpdi_available = class_exists('setasign\\Fpdi\\Fpdi');
+}
+print '<tr class="oddeven">';
+print '<td><strong>FPDI</strong> <em>('.$langs->trans("CataflipPDFMerge").')</em></td>';
+print '<td>'.($fpdi_available ? '<span class="badge badge-status4">&#10003; '.$langs->trans("CataflipInstalled").'</span>' : '<span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotInstalled").'</span>').'</td>';
+print '<td>'.$langs->trans("CataflipFPDIDesc").'</td>';
+print '</tr>';
+
+// Chrome Headless
+$chrome_available = false;
+$chrome_path = '';
+$chrome_paths = array('/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser');
+foreach ($chrome_paths as $path) {
+	if (file_exists($path) && is_executable($path)) {
+		$chrome_available = true;
+		$chrome_path = $path;
+		break;
+	}
+}
+// Check spiritix library
+$spiritix_available = file_exists(dirname(__FILE__).'/../vendor/spiritix/php-chrome-html2pdf/src/Converter.php');
+
+print '<tr class="oddeven">';
+print '<td><strong>Chrome Headless</strong> <em>('.$langs->trans("CataflipPDFPremium").')</em></td>';
+if ($chrome_available && $spiritix_available && $php_premium) {
+	print '<td><span class="badge badge-status4">&#10003; '.$langs->trans("CataflipAvailable").' ('.$chrome_path.')</span></td>';
+	print '<td>'.$langs->trans("CataflipChromeActive").'</td>';
+} elseif ($chrome_available && !$spiritix_available) {
+	print '<td><span class="badge badge-status1">&#9888; Chrome '.$langs->trans("CataflipDetected").'</span></td>';
+	print '<td>'.$langs->trans("CataflipChromeNeedLib").'</td>';
+} elseif (!$chrome_available && $php_premium) {
+	print '<td><span class="badge badge-status1">&#9888; PHP 8.1+ OK</span></td>';
+	print '<td>'.$langs->trans("CataflipChromeNeedInstall").'</td>';
 } else {
-	print '<br>'.$langs->trans("NothingToSetup");
+	print '<td><span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotAvailable").'</span></td>';
+	print '<td>'.$langs->trans("CataflipChromeRequirements").'</td>';
+}
+print '</tr>';
+
+// StPageFlip
+$stpageflip_available = file_exists(dirname(__FILE__).'/../js/stpageflip/page-flip.browser.js');
+print '<tr class="oddeven">';
+print '<td><strong>StPageFlip</strong> <em>('.$langs->trans("CataflipFlipbook").')</em></td>';
+print '<td>'.($stpageflip_available ? '<span class="badge badge-status4">&#10003; '.$langs->trans("CataflipInstalled").'</span>' : '<span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotInstalled").'</span>').'</td>';
+print '<td>'.$langs->trans("CataflipStPageFlipDesc").'</td>';
+print '</tr>';
+
+print '</table>';
+
+print '<br>';
+
+
+// ============================================================
+// SECTION 3: ACTIVE PDF ENGINE SUMMARY
+// ============================================================
+print load_fiche_titre($langs->trans("CataflipPDFEngine"), '', '');
+
+print '<div class="info">';
+if ($chrome_available && $spiritix_available && $php_premium) {
+	print '<strong>'.$langs->trans("CataflipEngineActive").':</strong> Chrome Headless<br>';
+	print $langs->trans("CataflipQuality").': <span class="badge badge-status4">'.$langs->trans("CataflipQualityEditorial").'</span><br>';
+	print $langs->trans("CataflipEngineEditorialDesc");
+} elseif ($mpdf_available) {
+	print '<strong>'.$langs->trans("CataflipEngineActive").':</strong> mPDF<br>';
+	print $langs->trans("CataflipQuality").': <span class="badge badge-status1">'.$langs->trans("CataflipQualityStandard").'</span><br>';
+	print $langs->trans("CataflipEngineStandardDesc");
+} else {
+	print '<span class="warning">';
+	print '<strong>'.$langs->trans("CataflipEngineActive").':</strong> '.$langs->trans("CataflipEngineNone").'<br>';
+	print $langs->trans("CataflipEngineNoneDesc");
+	print '</span>';
+}
+print '</div>';
+
+// Button to update libraries if something is missing
+if (!$mpdf_available || !$fpdi_available || !$stpageflip_available) {
+	print '<br>';
+	print '<div class="warning">';
+	print $langs->trans("CataflipMissingLibraries").'<br><br>';
+	print '<code>cd '.dirname(__FILE__).'/..<br>';
+	print 'composer install</code>';
+	print '</div>';
 }
 
-
-$moduledir = 'cataflip';
-$myTmpObjects = array();
-// TODO Scan list of objects
-$myTmpObjects['myobject'] = array('label'=>'MyObject', 'includerefgeneration'=>0, 'includedocgeneration'=>0, 'class'=>'MyObject');
-
-
-foreach ($myTmpObjects as $myTmpObjectKey => $myTmpObjectArray) {
-	if ($myTmpObjectArray['includerefgeneration']) {
-		/*
-		 * Orders Numbering model
-		 */
-		$setupnotempty++;
-
-		print load_fiche_titre($langs->trans("NumberingModules", $myTmpObjectArray['label']), '', '');
-
-		print '<table class="noborder centpercent">';
-		print '<tr class="liste_titre">';
-		print '<td>'.$langs->trans("Name").'</td>';
-		print '<td>'.$langs->trans("Description").'</td>';
-		print '<td class="nowrap">'.$langs->trans("Example").'</td>';
-		print '<td class="center" width="60">'.$langs->trans("Status").'</td>';
-		print '<td class="center" width="16">'.$langs->trans("ShortInfo").'</td>';
-		print '</tr>'."\n";
-
-		clearstatcache();
-
-		foreach ($dirmodels as $reldir) {
-			$dir = dol_buildpath($reldir."core/modules/".$moduledir);
-
-			if (is_dir($dir)) {
-				$handle = opendir($dir);
-				if (is_resource($handle)) {
-					while (($file = readdir($handle)) !== false) {
-						if (strpos($file, 'mod_'.strtolower($myTmpObjectKey).'_') === 0 && substr($file, dol_strlen($file) - 3, 3) == 'php') {
-							$file = substr($file, 0, dol_strlen($file) - 4);
-
-							require_once $dir.'/'.$file.'.php';
-
-							$module = new $file($db);
-
-							// Show modules according to features level
-							if ($module->version == 'development' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) {
-								continue;
-							}
-							if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) {
-								continue;
-							}
-
-							if ($module->isEnabled()) {
-								dol_include_once('/'.$moduledir.'/class/'.strtolower($myTmpObjectKey).'.class.php');
-
-								print '<tr class="oddeven"><td>'.$module->name."</td><td>\n";
-								print $module->info($langs);
-								print '</td>';
-
-								// Show example of numbering model
-								print '<td class="nowrap">';
-								$tmp = $module->getExample();
-								if (preg_match('/^Error/', $tmp)) {
-									$langs->load("errors");
-									print '<div class="error">'.$langs->trans($tmp).'</div>';
-								} elseif ($tmp == 'NotConfigured') {
-									print $langs->trans($tmp);
-								} else {
-									print $tmp;
-								}
-								print '</td>'."\n";
-
-								print '<td class="center">';
-								$constforvar = 'CATAFLIP_'.strtoupper($myTmpObjectKey).'_ADDON';
-								if (getDolGlobalString($constforvar) == $file) {
-									print img_picto($langs->trans("Activated"), 'switch_on');
-								} else {
-									print '<a href="'.$_SERVER["PHP_SELF"].'?action=setmod&token='.newToken().'&object='.strtolower($myTmpObjectKey).'&value='.urlencode($file).'">';
-									print img_picto($langs->trans("Disabled"), 'switch_off');
-									print '</a>';
-								}
-								print '</td>';
-
-								$nameofclass = $myTmpObjectArray['class'];
-								$mytmpinstance = new $nameofclass($db);
-								$mytmpinstance->initAsSpecimen();
-
-								// Info
-								$htmltooltip = '';
-								$htmltooltip .= ''.$langs->trans("Version").': <b>'.$module->getVersion().'</b><br>';
-
-								$nextval = $module->getNextValue($mytmpinstance);
-								if ("$nextval" != $langs->trans("NotAvailable")) {  // Keep " on nextval
-									$htmltooltip .= ''.$langs->trans("NextValue").': ';
-									if ($nextval) {
-										if (preg_match('/^Error/', $nextval) || $nextval == 'NotConfigured') {
-											$nextval = $langs->trans($nextval);
-										}
-										$htmltooltip .= $nextval.'<br>';
-									} else {
-										$htmltooltip .= $langs->trans($module->error).'<br>';
-									}
-								}
-
-								print '<td class="center">';
-								print $form->textwithpicto('', $htmltooltip, 1, 0);
-								print '</td>';
-
-								print "</tr>\n";
-							}
-						}
-					}
-					closedir($handle);
-				}
-			}
-		}
-		print "</table><br>\n";
-	}
-
-	if ($myTmpObjectArray['includedocgeneration']) {
-		/*
-		 * Document templates generators
-		 */
-		$setupnotempty++;
-		$type = strtolower($myTmpObjectKey);
-
-		print load_fiche_titre($langs->trans("DocumentModules", $myTmpObjectKey), '', '');
-
-		// Load array def with activated templates
-		$def = array();
-		$sql = "SELECT nom";
-		$sql .= " FROM ".MAIN_DB_PREFIX."document_model";
-		$sql .= " WHERE type = '".$db->escape($type)."'";
-		$sql .= " AND entity = ".$conf->entity;
-		$resql = $db->query($sql);
-		if ($resql) {
-			$i = 0;
-			$num_rows = $db->num_rows($resql);
-			while ($i < $num_rows) {
-				$array = $db->fetch_array($resql);
-				array_push($def, $array[0]);
-				$i++;
-			}
-		} else {
-			dol_print_error($db);
-		}
-
-		print '<table class="noborder centpercent">'."\n";
-		print '<tr class="liste_titre">'."\n";
-		print '<td>'.$langs->trans("Name").'</td>';
-		print '<td>'.$langs->trans("Description").'</td>';
-		print '<td class="center" width="60">'.$langs->trans("Status")."</td>\n";
-		print '<td class="center" width="60">'.$langs->trans("Default")."</td>\n";
-		print '<td class="center" width="38">'.$langs->trans("ShortInfo").'</td>';
-		print '<td class="center" width="38">'.$langs->trans("Preview").'</td>';
-		print "</tr>\n";
-
-		clearstatcache();
-
-		foreach ($dirmodels as $reldir) {
-			foreach (array('', '/doc') as $valdir) {
-				$realpath = $reldir."core/modules/".$moduledir.$valdir;
-				$dir = dol_buildpath($realpath);
-
-				if (is_dir($dir)) {
-					$handle = opendir($dir);
-					if (is_resource($handle)) {
-						while (($file = readdir($handle)) !== false) {
-							$filelist[] = $file;
-						}
-						closedir($handle);
-						arsort($filelist);
-
-						foreach ($filelist as $file) {
-							if (preg_match('/\.modules\.php$/i', $file) && preg_match('/^(pdf_|doc_)/', $file)) {
-								if (file_exists($dir.'/'.$file)) {
-									$name = substr($file, 4, dol_strlen($file) - 16);
-									$classname = substr($file, 0, dol_strlen($file) - 12);
-
-									require_once $dir.'/'.$file;
-									$module = new $classname($db);
-
-									$modulequalified = 1;
-									if ($module->version == 'development' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) {
-										$modulequalified = 0;
-									}
-									if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) {
-										$modulequalified = 0;
-									}
-
-									if ($modulequalified) {
-										print '<tr class="oddeven"><td width="100">';
-										print(empty($module->name) ? $name : $module->name);
-										print "</td><td>\n";
-										if (method_exists($module, 'info')) {
-											print $module->info($langs);
-										} else {
-											print $module->description;
-										}
-										print '</td>';
-
-										// Active
-										if (in_array($name, $def)) {
-											print '<td class="center">'."\n";
-											print '<a href="'.$_SERVER["PHP_SELF"].'?action=del&token='.newToken().'&value='.urlencode($name).'">';
-											print img_picto($langs->trans("Enabled"), 'switch_on');
-											print '</a>';
-											print '</td>';
-										} else {
-											print '<td class="center">'."\n";
-											print '<a href="'.$_SERVER["PHP_SELF"].'?action=set&token='.newToken().'&value='.urlencode($name).'&scan_dir='.urlencode($module->scandir).'&label='.urlencode($module->name).'">'.img_picto($langs->trans("Disabled"), 'switch_off').'</a>';
-											print "</td>";
-										}
-
-										// Default
-										print '<td class="center">';
-										$constforvar = 'CATAFLIP_'.strtoupper($myTmpObjectKey).'_ADDON_PDF';
-										if (getDolGlobalString($constforvar) == $name) {
-											//print img_picto($langs->trans("Default"), 'on');
-											// Even if choice is the default value, we allow to disable it. Replace this with previous line if you need to disable unset
-											print '<a href="'.$_SERVER["PHP_SELF"].'?action=unsetdoc&token='.newToken().'&object='.urlencode(strtolower($myTmpObjectKey)).'&value='.urlencode($name).'&scan_dir='.urlencode($module->scandir).'&label='.urlencode($module->name).'&amp;type='.urlencode($type).'" alt="'.$langs->trans("Disable").'">'.img_picto($langs->trans("Enabled"), 'on').'</a>';
-										} else {
-											print '<a href="'.$_SERVER["PHP_SELF"].'?action=setdoc&token='.newToken().'&object='.urlencode(strtolower($myTmpObjectKey)).'&value='.urlencode($name).'&scan_dir='.urlencode($module->scandir).'&label='.urlencode($module->name).'" alt="'.$langs->trans("Default").'">'.img_picto($langs->trans("Disabled"), 'off').'</a>';
-										}
-										print '</td>';
-
-										// Info
-										$htmltooltip = ''.$langs->trans("Name").': '.$module->name;
-										$htmltooltip .= '<br>'.$langs->trans("Type").': '.($module->type ? $module->type : $langs->trans("Unknown"));
-										if ($module->type == 'pdf') {
-											$htmltooltip .= '<br>'.$langs->trans("Width").'/'.$langs->trans("Height").': '.$module->page_largeur.'/'.$module->page_hauteur;
-										}
-										$htmltooltip .= '<br>'.$langs->trans("Path").': '.preg_replace('/^\//', '', $realpath).'/'.$file;
-
-										$htmltooltip .= '<br><br><u>'.$langs->trans("FeaturesSupported").':</u>';
-										$htmltooltip .= '<br>'.$langs->trans("Logo").': '.yn($module->option_logo, 1, 1);
-										$htmltooltip .= '<br>'.$langs->trans("MultiLanguage").': '.yn($module->option_multilang, 1, 1);
-
-										print '<td class="center">';
-										print $form->textwithpicto('', $htmltooltip, 1, 0);
-										print '</td>';
-
-										// Preview
-										print '<td class="center">';
-										if ($module->type == 'pdf') {
-											$newname = preg_replace('/_'.preg_quote(strtolower($myTmpObjectKey), '/').'/', '', $name);
-											print '<a href="'.$_SERVER["PHP_SELF"].'?action=specimen&module='.urlencode($newname).'&object='.urlencode($myTmpObjectKey).'">'.img_object($langs->trans("Preview"), 'pdf').'</a>';
-										} else {
-											print img_object($langs->trans("PreviewNotAvailable"), 'generic');
-										}
-										print '</td>';
-
-										print "</tr>\n";
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-
-		print '</table>';
-	}
-}
-
-if (empty($setupnotempty)) {
-	print '<br>'.$langs->trans("NothingToSetup");
-}
 
 // Page end
 print dol_get_fiche_end();

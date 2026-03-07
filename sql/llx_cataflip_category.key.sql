@@ -13,18 +13,7 @@
 -- You should have received a copy of the GNU General Public License
 -- along with this program.  If not, see https://www.gnu.org/licenses/.
 
-
-CREATE TABLE llx_cataflip_cataflip(
-	-- BEGIN MODULEBUILDER FIELDS
-	rowid INTEGER AUTO_INCREMENT PRIMARY KEY,
-	entity INTEGER DEFAULT 1 NOT NULL,
-	label VARCHAR(255),
-	qty INTEGER,
-	date_creation DATETIME NOT NULL,
-	tms TIMESTAMP,
-	fk_user_create INTEGER,
-	fk_user_modif INTEGER,
-	status INTEGER,
-	import_key VARCHAR(14)
-	-- END MODULEBUILDER FIELDS
-) ENGINE=innodb;
+ALTER TABLE llx_cataflip_category ADD UNIQUE INDEX uk_cataflip_category (fk_category, entity);
+ALTER TABLE llx_cataflip_category ADD INDEX idx_cataflip_category_entity (entity);
+ALTER TABLE llx_cataflip_category ADD INDEX idx_cataflip_category_active (active);
+ALTER TABLE llx_cataflip_category ADD CONSTRAINT fk_cataflip_category_fk_category FOREIGN KEY (fk_category) REFERENCES llx_categorie(rowid);
