@@ -1,0 +1,42 @@
+gantt
+    title CATAFLIP — Hoja de Ruta de Desarrollo
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+
+    section F1 · Estructura Base
+    Descriptor del módulo (modCataflip.class.php)    :f1a, 2026-03-15, 5d
+    Estructura de directorios                         :f1b, after f1a, 3d
+    Página de configuración                           :f1c, after f1b, 4d
+    Extrafields en categorías                         :f1d, after f1b, 4d
+    Sistema de permisos                               :f1e, after f1c, 3d
+
+    section F2 · Motor de Plantillas
+    Plantilla grilla de productos (4/6/8)             :f2a, after f1e, 6d
+    Plantilla ficha detallada                         :f2b, after f2a, 4d
+    Plantilla separador de categoría                  :f2c, after f2a, 4d
+    Membrete y footer dinámico                        :f2d, after f2b, 4d
+    CSS responsive + watermark                        :f2e, after f2d, 4d
+
+    section F3 · Integración Dolibarr
+    Consulta productos vía API REST                   :f3a, after f2e, 5d
+    Lectura extrafields + imágenes                    :f3b, after f3a, 4d
+    Páginas estáticas configurables                   :f3c, after f3b, 4d
+    Ordenamiento y caché                              :f3d, after f3c, 3d
+
+    section F4 · Flipbook Web
+    Integración StPageFlip                            :f4a, after f3d, 5d
+    Página pública sin login                          :f4b, after f4a, 3d
+    Carga tiempo real + páginas mixtas                :f4c, after f4b, 5d
+    Navegación, zoom, touch/swipe                     :f4d, after f4c, 4d
+
+    section F5 · Generación PDF
+    Setup Chrome Headless + spiritix                  :f5a, after f4d, 4d
+    Renderizado HTML a PDF editorial                  :f5b, after f5a, 5d
+    Merge FPDI (estáticos + dinámicos)                :f5c, after f5b, 4d
+    Botón backend con permisos                        :f5d, after f5c, 3d
+
+    section F6 · Pulido y Publicación
+    Testing integral con datos reales                 :f6a, after f5d, 5d
+    Documentación + traducciones                      :f6b, after f6a, 4d
+    GitHub repo + DoliStore                           :f6c, after f6b, 3d
+    Demo en línea                                     :f6d, after f6c, 2d
