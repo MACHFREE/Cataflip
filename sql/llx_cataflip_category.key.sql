@@ -17,3 +17,6 @@ ALTER TABLE llx_cataflip_category ADD UNIQUE INDEX uk_cataflip_category (fk_cate
 ALTER TABLE llx_cataflip_category ADD INDEX idx_cataflip_category_entity (entity);
 ALTER TABLE llx_cataflip_category ADD INDEX idx_cataflip_category_active (active);
 ALTER TABLE llx_cataflip_category ADD CONSTRAINT fk_cataflip_category_fk_category FOREIGN KEY (fk_category) REFERENCES llx_categorie(rowid);
+
+
+ALTER TABLE llx_cataflip_category  ADD COLUMN header_color_text  varchar(25) DEFAULT NULL AFTER header_image ;

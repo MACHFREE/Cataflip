@@ -216,80 +216,10 @@ print '</tr>';
 // PHP Version
 $php_version = phpversion();
 $php_ok = version_compare($php_version, '7.4.0', '>=');
-$php_premium = version_compare($php_version, '8.1.0', '>=');
 print '<tr class="oddeven">';
 print '<td><strong>PHP</strong></td>';
 print '<td>'.($php_ok ? '<span class="badge badge-status4">&#10003; '.$php_version.'</span>' : '<span class="badge badge-status8">&#10007; '.$php_version.'</span>').'</td>';
-print '<td>'.($php_premium ? $langs->trans("CataflipPHPPremium") : $langs->trans("CataflipPHPStandard")).'</td>';
-print '</tr>';
-
-// mPDF
-$mpdf_available = class_exists('Mpdf\\Mpdf') || file_exists(dirname(__FILE__).'/../vendor/mpdf/mpdf/src/Mpdf.php');
-if (!$mpdf_available && file_exists(dirname(__FILE__).'/../vendor/autoload.php')) {
-	require_once dirname(__FILE__).'/../vendor/autoload.php';
-	$mpdf_available = class_exists('Mpdf\\Mpdf');
-}
-$mpdf_version = '';
-if ($mpdf_available) {
-	$composer_lock = dirname(__FILE__).'/../composer.lock';
-	if (file_exists($composer_lock)) {
-		$lock_content = json_decode(file_get_contents($composer_lock), true);
-		if (!empty($lock_content['packages'])) {
-			foreach ($lock_content['packages'] as $pkg) {
-				if ($pkg['name'] === 'mpdf/mpdf') {
-					$mpdf_version = $pkg['version'];
-					break;
-				}
-			}
-		}
-	}
-}
-print '<tr class="oddeven">';
-print '<td><strong>mPDF</strong> <em>('.$langs->trans("CataflipPDFStandard").')</em></td>';
-print '<td>'.($mpdf_available ? '<span class="badge badge-status4">&#10003; '.$langs->trans("CataflipInstalled").($mpdf_version ? ' '.$mpdf_version : '').'</span>' : '<span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotInstalled").'</span>').'</td>';
-print '<td>'.$langs->trans("CataflipMPDFDesc").'</td>';
-print '</tr>';
-
-// FPDI
-$fpdi_available = class_exists('setasign\\Fpdi\\Fpdi') || file_exists(dirname(__FILE__).'/../vendor/setasign/fpdi/src/Fpdi.php');
-if (!$fpdi_available && file_exists(dirname(__FILE__).'/../vendor/autoload.php')) {
-	$fpdi_available = class_exists('setasign\\Fpdi\\Fpdi');
-}
-print '<tr class="oddeven">';
-print '<td><strong>FPDI</strong> <em>('.$langs->trans("CataflipPDFMerge").')</em></td>';
-print '<td>'.($fpdi_available ? '<span class="badge badge-status4">&#10003; '.$langs->trans("CataflipInstalled").'</span>' : '<span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotInstalled").'</span>').'</td>';
-print '<td>'.$langs->trans("CataflipFPDIDesc").'</td>';
-print '</tr>';
-
-// Chrome Headless
-$chrome_available = false;
-$chrome_path = '';
-$chrome_paths = array('/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser');
-foreach ($chrome_paths as $path) {
-	if (file_exists($path) && is_executable($path)) {
-		$chrome_available = true;
-		$chrome_path = $path;
-		break;
-	}
-}
-// Check spiritix library
-$spiritix_available = file_exists(dirname(__FILE__).'/../vendor/spiritix/php-chrome-html2pdf/src/Converter.php');
-
-print '<tr class="oddeven">';
-print '<td><strong>Chrome Headless</strong> <em>('.$langs->trans("CataflipPDFPremium").')</em></td>';
-if ($chrome_available && $spiritix_available && $php_premium) {
-	print '<td><span class="badge badge-status4">&#10003; '.$langs->trans("CataflipAvailable").' ('.$chrome_path.')</span></td>';
-	print '<td>'.$langs->trans("CataflipChromeActive").'</td>';
-} elseif ($chrome_available && !$spiritix_available) {
-	print '<td><span class="badge badge-status1">&#9888; Chrome '.$langs->trans("CataflipDetected").'</span></td>';
-	print '<td>'.$langs->trans("CataflipChromeNeedLib").'</td>';
-} elseif (!$chrome_available && $php_premium) {
-	print '<td><span class="badge badge-status1">&#9888; PHP 8.1+ OK</span></td>';
-	print '<td>'.$langs->trans("CataflipChromeNeedInstall").'</td>';
-} else {
-	print '<td><span class="badge badge-status8">&#10007; '.$langs->trans("CataflipNotAvailable").'</span></td>';
-	print '<td>'.$langs->trans("CataflipChromeRequirements").'</td>';
-}
+print '<td></td>';
 print '</tr>';
 
 // StPageFlip
@@ -304,37 +234,10 @@ print '</table>';
 
 print '<br>';
 
-
-// ============================================================
-// SECTION 3: ACTIVE PDF ENGINE SUMMARY
-// ============================================================
-print load_fiche_titre($langs->trans("CataflipPDFEngine"), '', '');
-
-print '<div class="info">';
-if ($chrome_available && $spiritix_available && $php_premium) {
-	print '<strong>'.$langs->trans("CataflipEngineActive").':</strong> Chrome Headless<br>';
-	print $langs->trans("CataflipQuality").': <span class="badge badge-status4">'.$langs->trans("CataflipQualityEditorial").'</span><br>';
-	print $langs->trans("CataflipEngineEditorialDesc");
-} elseif ($mpdf_available) {
-	print '<strong>'.$langs->trans("CataflipEngineActive").':</strong> mPDF<br>';
-	print $langs->trans("CataflipQuality").': <span class="badge badge-status1">'.$langs->trans("CataflipQualityStandard").'</span><br>';
-	print $langs->trans("CataflipEngineStandardDesc");
-} else {
-	print '<span class="warning">';
-	print '<strong>'.$langs->trans("CataflipEngineActive").':</strong> '.$langs->trans("CataflipEngineNone").'<br>';
-	print $langs->trans("CataflipEngineNoneDesc");
-	print '</span>';
-}
-print '</div>';
-
-// Button to update libraries if something is missing
-if (!$mpdf_available || !$fpdi_available || !$stpageflip_available) {
-	print '<br>';
-	print '<div class="warning">';
-	print $langs->trans("CataflipMissingLibraries").'<br><br>';
-	print '<code>cd '.dirname(__FILE__).'/..<br>';
-	print 'composer install</code>';
-	print '</div>';
+// Warn if the vendored StPageFlip JS is missing (it ships inside the module itself,
+// not via composer, so there's nothing to "install" — just re-deploy the module).
+if (!$stpageflip_available) {
+	print '<div class="warning">'.$langs->trans("CataflipStPageFlipMissing").'</div>';
 }
 
 

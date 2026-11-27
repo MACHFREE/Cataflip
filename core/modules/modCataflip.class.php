@@ -52,7 +52,7 @@ class modCataflip extends DolibarrModules
 
 		// Family can be 'base' (core modules),'crm','financial','hr','projects','products','ecm','technic' (transverse modules),'interface' (link with external tools),'other','...'
 		// It is used to group modules by family in module setup page
-		$this->family = "other";
+		$this->family = "Machfree";
 
 		// Module position in the family on 2 digits ('01', '10', '20', ...)
 		$this->module_position = '90';
@@ -72,7 +72,7 @@ class modCataflip extends DolibarrModules
 		$this->editor_url = 'www.machfree.com';
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated', 'experimental_deprecated' or a version string like 'x.y.z'
-		$this->version = '1.0';
+		$this->version = '3.0';
 		// Url to the file with your last numberversion of this module
 		//$this->url_last_version = 'http://www.example.com/versionmodule.txt';
 
@@ -169,7 +169,7 @@ class modCataflip extends DolibarrModules
 			'fr_FR:ParentCompany'=>'Maison mère ou revendeur'
 		)*/
 
-		if (!isModEnabled("cataflip")) {
+		if (!isset($conf->cataflip) || !isset($conf->cataflip->enabled)) {
 			$conf->cataflip = new stdClass();
 			$conf->cataflip->enabled = 0;
 		}
@@ -372,8 +372,8 @@ class modCataflip extends DolibarrModules
 			'url'=>'',
 			'langs'=>'cataflip@cataflip',
 			'position'=>1000+$r,
-			'enabled'=>'isModEnabled("cataflip")',
-			'perms'=>'$user->hasRight("cataflip", "cataflip", "read")',
+			'enabled'=>'$conf->cataflip->enabled',
+			'perms'=>'$user->rights->cataflip->cataflip->read',
 			'target'=>'',
 			'user'=>2,
 		);
@@ -387,8 +387,8 @@ class modCataflip extends DolibarrModules
             'url'=>'/cataflip/cataflipindex.php',
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
-            'enabled'=>'isModEnabled("cataflip")',
-			'perms'=>'$user->hasRight("cataflip", "cataflip", "read")',
+			'enabled'=>'$conf->cataflip->enabled',
+			'perms'=>'$user->rights->cataflip->cataflip->read',
             'target'=>'',
             'user'=>2,
         );
@@ -401,8 +401,8 @@ class modCataflip extends DolibarrModules
             'url'=>'/cataflip/cataflip_conf.php',
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
-            'enabled'=>'isModEnabled("cataflip")',
-			'perms'=>'$user->hasRight("cataflip", "cataflip", "write")',
+			'enabled'=>'$conf->cataflip->enabled',
+			'perms'=>'$user->rights->cataflip->cataflip->write',
             'target'=>'',
             'user'=>2
         );
@@ -416,8 +416,8 @@ class modCataflip extends DolibarrModules
             'url'=>'/cataflip/cataflip_pages.php',
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
-            'enabled'=>'isModEnabled("cataflip")',
-			'perms'=>'$user->hasRight("cataflip", "cataflip", "write")',
+			'enabled'=>'$conf->cataflip->enabled',
+			'perms'=>'$user->rights->cataflip->cataflip->write',
             'target'=>'',
             'user'=>2
         );

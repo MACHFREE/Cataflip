@@ -3,9 +3,7 @@
     "description": "Generador de catálogos digitales interactivos para Dolibarr ERP",
     "type": "dolibarr-module",
     "require": {
-        "php": ">=7.4",
-        "mpdf/mpdf": "^8.1",
-        "setasign/fpdi": "^2.3"
+        "php": ">=7.4"
     },
     "license": "GPL-3.0-or-later",
     "authors": [
@@ -13,8 +11,5 @@
             "name": "Aitorxs",
             "email": "jamachuca28@gmail.com"
         }
-    ],
-    "suggest": {
-        "spiritix/php-chrome-html2pdf": "Para generación de PDF con calidad editorial (requiere PHP 8.1+ y Chrome/Chromium)"
-    }
+    ]
 }

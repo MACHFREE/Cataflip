@@ -43,36 +43,9 @@ CataflipOpenCatalog = Abrir catálogo
 CataflipDiagnostic = Diagnóstico del Sistema
 CataflipInstalled = Instalado
 CataflipNotInstalled = No instalado
-CataflipAvailable = Disponible
-CataflipNotAvailable = No disponible
-CataflipDetected = detectado
-CataflipPHPPremium = Compatible con todas las funcionalidades (incluido Chrome Headless)
-CataflipPHPStandard = Compatible. Para calidad editorial de PDF, actualice a PHP 8.1+
-CataflipPDFStandard = Motor PDF estándar
-CataflipPDFPremium = Motor PDF editorial
-CataflipPDFMerge = Merge de PDFs
 CataflipFlipbook = Flipbook web interactivo
-CataflipMPDFDesc = Genera PDFs con calidad estándar. Funciona en cualquier servidor PHP 7.4+
-CataflipFPDIDesc = Permite unir páginas estáticas (portada, separadores) con páginas dinámicas en un solo PDF
-CataflipChromeActive = Motor editorial activo. Soporte completo de CSS3, HTML5 y diseño avanzado
-CataflipChromeNeedLib = Chrome detectado pero falta la librería PHP. Ejecute: composer require spiritix/php-chrome-html2pdf
-CataflipChromeNeedInstall = PHP compatible pero Chrome/Chromium no está instalado en el servidor
-CataflipChromeRequirements = Requiere PHP 8.1+ y Chrome/Chromium instalado en el servidor
 CataflipStPageFlipDesc = Librería JavaScript para el efecto de paso de página en el catálogo web
-
-#
-# Setup - PDF Engine
-#
-CataflipPDFEngine = Motor de PDF Activo
-CataflipEngineActive = Motor activo
-CataflipQuality = Calidad de exportación
-CataflipQualityEditorial = Editorial (Alta)
-CataflipQualityStandard = Estándar
-CataflipEngineEditorialDesc = Chrome Headless genera PDFs con soporte completo de CSS3, gradientes, sombras y diseño editorial profesional.
-CataflipEngineStandardDesc = mPDF genera PDFs funcionales con soporte básico de CSS. Para calidad editorial, instale Chrome Headless.
-CataflipEngineNone = Sin motor de PDF disponible
-CataflipEngineNoneDesc = No se detectó ningún motor de PDF. Ejecute 'composer install' en la carpeta del módulo.
-CataflipMissingLibraries = Faltan librerías necesarias. Ejecute los siguientes comandos en el servidor:
+CataflipStPageFlipMissing = No se encontró la librería StPageFlip en el módulo. Vuelva a desplegar/reinstalar el módulo.
 
 #
 # Menu
@@ -89,6 +62,7 @@ CataflipGeneralConfig = Configuración General del Catálogo
 CataflipCatalogTitle = Título del catálogo
 CataflipCatalogTitlePlaceholder = Ej: Catálogo 2025
 CataflipCatalogLogo = Logo del catálogo
+CataflipCatalogLogoWaterSeal = Sello de agua para productos
 CataflipProductsPerPage = Productos por página (por defecto)
 CataflipProducts = productos
 CataflipContactInfo = Datos de contacto
@@ -106,6 +80,9 @@ CataflipLayoutGrid6 = Grilla 6 productos
 CataflipLayoutGrid8 = Grilla 8 productos
 CataflipLayoutDetail = Ficha detallada
 CataflipSeparatorImage = Imagen Separador
+CataflipHeaderImage = Imagen Header
+CataflipHeaderTextColor = Color Header texto
+CataflipFooterImage = Imagen Footer
 CataflipActive = Activo
 CataflipNoCategories = No hay categorías de productos configuradas. Cree categorías desde Productos > Etiquetas/Categorías.
 NoColor = Sin color asignado
@@ -125,12 +102,66 @@ CataflipPageAbout = Quiénes Somos
 CataflipPageBackCover = Contraportada
 CataflipPageCustom = Página personalizada
 CataflipNoPages = No hay páginas configuradas
+CataflipAddPage = Agregar Página
+CataflipPageLabelPlaceholder = Ej: Portada Catálogo 2025
+CataflipPageLinkedCategory = Categoría vinculada
+CataflipNoLinkedCategory = Sin categoría vinculada
+CataflipLinkedCategoryHelp = Si vincula una categoría, esta página se insertará justo después de esa sección del catálogo.
+CataflipConfirmDelete = ¿Está seguro de que desea eliminar esta página?
+CataflipPagesHelp = ¿Cómo funcionan las páginas?
+CataflipPagesHelpDesc = Las páginas estáticas son diseñadas manualmente (portada, quiénes somos, contraportada) y se combinan con las páginas de productos generadas automáticamente.<br><br><strong>Posición "Antes":</strong> La página aparece al inicio del catálogo, antes de las categorías de productos.<br><strong>Posición "Después":</strong> La página aparece al final, después de todas las categorías.<br><strong>Categoría vinculada:</strong> Si selecciona una categoría, la página se insertará justo después de esa sección específica.<br><br><strong>Orden:</strong> Controla la secuencia entre páginas del mismo tipo de posición.
 
 #
 # Catalog View
 #
 CataflipPreview = Vista previa del Catálogo
 CataflipGeneratePDF = Generar PDF
-CataflipPDFGenerated = PDF generado correctamente
-CataflipPDFError = Error al generar el PDF
+CataflipGeneratePDFWithPrices = Generar PDF con Precios
 CataflipMaintenanceMessage = Nuestro catálogo está en mantenimiento. Vuelve pronto.
+CataflipCatalogStats = Resumen del Catálogo
+CataflipActiveCategories = Categorías activas
+CataflipTotalProducts = Productos en catálogo
+CataflipStaticPages = Páginas estáticas
+CataflipTotalPages = Total de páginas
+CataflipNoPublicURL = URL pública no configurada. Configure en Configuración > Cataflip.
+CataflipConfigureFirst = Configure las categorías y páginas del catálogo antes de visualizar la vista previa.
+CataflipCacheStatus = Caché del catálogo público
+CataflipCacheNeverGenerated = Aún no se ha generado
+CataflipRegenerateCache = Regenerar caché
+CataflipCachePurged = Caché del catálogo público purgado. Se regenerará en la próxima visita pública.
+CataflipOptimizeImages = Optimizar imágenes
+CataflipOptimizingImages = Optimizando imágenes, por favor espere...
+CataflipCatalogDescription = Meta descripción / Texto al compartir
+CataflipCatalogDescriptionPlaceholder = Ej: Descubre nuestro catálogo de herramientas y ferretería. Encuentra los mejores productos al mejor precio.
+CataflipCatalogDescriptionHelp = Este texto aparece en los resultados de Google y en la vista previa cuando se comparte el link del catálogo por WhatsApp, Facebook, etc. Recomendado: 120-160 caracteres.
+CataflipCatalogShareImage = Imagen para compartir (Open Graph)
+CataflipCatalogShareImageHelp = Imagen que se muestra al compartir el link del catálogo (WhatsApp, Facebook). Tamaño recomendado: 1200x630px. Si no se define, se usa el logo del catálogo.
+
+CataflipPriceLinks = Enlaces temporales con precios
+CataflipPriceLinksHelp = Cada enlace muestra el catálogo público con precios (solo visualización) hasta su fecha de caducidad. Puedes crear varios, cada uno con su duración, y revocarlos por separado.
+CataflipPriceLinkNew = Nuevo enlace
+CataflipPriceLinkLabel = Nombre
+CataflipPriceLinkLabelPlaceholder = Ej: Distribuidor Pérez
+CataflipPriceLinkDuration = Duración
+CataflipPriceLink24h = 24 horas
+CataflipPriceLink7d = 7 días
+CataflipPriceLink30d = 30 días
+CataflipPriceLinkCustom = Hasta la fecha (elegir)
+CataflipPriceLinkCreate = Crear enlace
+CataflipPriceLinkState = Estado
+CataflipPriceLinkExpires = Caduca
+CataflipPriceLinkHits = Visitas
+CataflipPriceLinkLastAccess = Último acceso
+CataflipPriceLinkStateActive = Activo
+CataflipPriceLinkStateExpired = Caducado
+CataflipPriceLinkStateRevoked = Revocado
+CataflipPriceLinkNone = Aún no hay enlaces.
+CataflipPriceLinkRenew = Renovar
+CataflipPriceLinkRevoke = Revocar
+CataflipPriceLinkRevokeConfirm = ¿Revocar este enlace? Dejará de mostrar precios de inmediato.
+CataflipPriceLinkDeleteConfirm = ¿Eliminar este enlace definitivamente?
+CataflipPriceLinkCreated = Enlace creado
+CataflipPriceLinkRenewed = Enlace renovado
+CataflipPriceLinkRevoked = Enlace revocado
+CataflipPriceLinkDeleted = Enlace eliminado
+CataflipPriceLinkInvalid = Indica un nombre y una duración o fecha futura válidos
