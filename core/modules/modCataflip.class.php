@@ -83,7 +83,7 @@ class modCataflip extends DolibarrModules
 		// If file is in theme/yourtheme/img directory under name object_pictovalue.png, use this->picto='pictovalue'
 		// If file is in module/img directory under name object_pictovalue.png, use this->picto='pictovalue@module'
 		// To use a supported fa-xxx css style of font awesome, use this->picto='xxx'
-		$this->picto = 'fa-book-open';
+		$this->picto = 'cataflip@cataflip';
 
 		// Define some features supported by module (triggers, login, substitutions, menus, css, etc...)
 		$this->module_parts = array(
@@ -366,7 +366,7 @@ class modCataflip extends DolibarrModules
 			'fk_menu'=>'fk_mainmenu=products',
 			'type'=>'left',
 			'titre'=>'CataflipCatalog',
-			'prefix' => img_picto('', $this->picto, 'class="paddingright pictofixedwidth valignmiddle"'),
+			'prefix' => img_picto('', 'fa-book-open', 'class="paddingright pictofixedwidth valignmiddle"'),
 			'mainmenu'=>'products',
 			'leftmenu'=>'cataflip',
 			'url'=>'',
