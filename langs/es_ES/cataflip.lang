@@ -165,3 +165,60 @@ CataflipPriceLinkRenewed = Enlace renovado
 CataflipPriceLinkRevoked = Enlace revocado
 CataflipPriceLinkDeleted = Enlace eliminado
 CataflipPriceLinkInvalid = Indica un nombre y una duración o fecha futura válidos
+
+#
+# Product grouping (own relation, does not touch kits/stock)
+#
+CataflipGroupTab = Agrupación Catálogo
+CataflipGroupNoStock = Esta agrupación solo organiza el catálogo. No afecta al stock ni a los kits de Dolibarr.
+CataflipGroupParents = Agrupado en
+CataflipGroupNoParents = Este producto no es variante de otro.
+CataflipGroupChildren = Productos agrupados bajo este producto
+CataflipGroupNoChildren = Aún no hay productos agrupados.
+CataflipGroupAdd = Agregar producto:
+CataflipGroupAdded = Producto agregado al grupo
+CataflipGroupRemoved = Producto quitado del grupo
+CataflipGroupRemoveConfirm = ¿Quitar este producto del grupo?
+CataflipGroupErrInvalid = Selecciona un producto válido
+CataflipGroupErrSameProduct = Un producto no puede agruparse consigo mismo
+CataflipGroupErrChildIsParent = Ese producto ya tiene productos agrupados; el catálogo admite un solo nivel
+CataflipGroupErrParentIsChild = Este producto ya es variante de otro; el catálogo admite un solo nivel
+CataflipGroupErrExists = Ese producto ya está en el grupo
+CataflipGroupErrSql = No se pudo guardar el cambio
+
+#
+# Kit migration screen
+#
+CataflipMigrateTitle = Migrar kits a Agrupación Catálogo
+CataflipMigrateIntro = Copia las relaciones de kits de Dolibarr a la agrupación del catálogo, que no afecta al stock. Después puedes eliminar de los kits las relaciones ya copiadas.
+CataflipMigrateStats = Estado
+CataflipMigrateStatKits = Relaciones en kits de Dolibarr
+CataflipMigrateStatCopied = Relaciones en Agrupación Catálogo
+CataflipMigrateStatPending = Kits pendientes de copiar
+CataflipMigrateStatDeletable = Kits ya copiados (se pueden eliminar)
+CataflipMigrateStep1 = Paso 1. Copiar kits a Agrupación Catálogo
+CataflipMigrateStep1Help = No modifica los kits. Se puede repetir sin duplicar.
+CataflipMigrateCopy = Copiar kits
+CataflipMigrateStep2 = Paso 2. Eliminar de los kits lo ya copiado
+CataflipMigrateStep2Help = Quita de los kits de Dolibarr solo las relaciones copiadas en el paso 1, para que dejen de mover stock. No se puede deshacer.
+CataflipMigrateDelete = Eliminar kits copiados
+CataflipMigrateDeleteConfirm = ¿Eliminar %s relaciones de los kits de Dolibarr? Esta acción no se puede deshacer.
+CataflipMigrateDone = Migración terminada: %s copiadas, %s omitidas
+CataflipMigrateKitsDeleted = %s relaciones eliminadas de los kits
+CataflipMigrateError = Error al ejecutar la operación
+
+#
+# Permissions
+#
+Permission61010001 = Catálogo: ver la vista del catálogo y la vista previa
+Permission61010002 = Catálogo: configurar título, logo, contacto y texto al compartir
+Permission61010003 = Categorías: configurar orden, layout, colores e imágenes
+Permission61010004 = Páginas: crear, editar y borrar páginas estáticas
+Permission61010005 = Agrupación: ver la pestaña en la ficha del producto
+Permission61010006 = Agrupación: agregar y quitar productos de un grupo
+Permission61010007 = Mantenimiento: purgar la caché y optimizar imágenes
+Permission61010008 = PDF: generar y descargar el PDF sin precios
+Permission61010009 = Precios: ver precios en la vista previa y generar el PDF con precios
+Permission61010010 = Enlaces con precios: ver la lista
+Permission61010011 = Enlaces con precios: crear y renovar
+Permission61010012 = Enlaces con precios: revocar y eliminar

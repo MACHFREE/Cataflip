@@ -16,39 +16,209 @@
 #
 # Generic
 #
-
-# Module label 'ModuleCataflipName'
-ModuleCataflipName = Cataflip
-# Module description 'ModuleCataflipDesc'
-ModuleCataflipDesc = Cataflip description
-
-#
-# Admin page
-#
+ModuleCataflipName = Cataflip - Digital Catalog
+ModuleCataflipDesc = Interactive digital catalog generator built from your Dolibarr products
 CataflipSetup = Cataflip setup
-Settings = Settings
-CataflipSetupPage = Cataflip setup page
-CATAFLIP_MYPARAM1 = My param 1
-CATAFLIP_MYPARAM1Tooltip = My param 1 tooltip
-CATAFLIP_MYPARAM2=My param 2
-CATAFLIP_MYPARAM2Tooltip=My param 2 tooltip
-
+CataflipSetupPage = Cataflip technical setup
 
 #
-# About page
+# Setup - API & Access
 #
-About = About
-CataflipAbout = About Cataflip
-CataflipAboutPage = Cataflip about page
+CataflipAPIAccess = API and Public Access
+CataflipAPIUser = API user
+CataflipAPIToken = API token
+CataflipAPITokenPlaceholder = Paste the token here or generate a new one
+CataflipGenerateToken = Generate token
+CataflipUserNoToken = This user has no API token. Generate one from the user card.
+TokenGenerated = Token generated successfully
+CataflipPublicURL = Public catalog URL
+CataflipPublicEnabled = Public access to the catalog
+CataflipPublicActive = Catalog visible to customers
+CataflipPublicMaintenance = Catalog under maintenance
+CataflipOpenCatalog = Open catalog
 
 #
-# Sample page
+# Setup - Diagnostic
 #
-CataflipArea = Home Cataflip
-MyPageName = My page name
+CataflipDiagnostic = System diagnostic
+CataflipInstalled = Installed
+CataflipNotInstalled = Not installed
+CataflipFlipbook = Interactive web flipbook
+CataflipStPageFlipDesc = JavaScript library for the page-turning effect in the web catalog
+CataflipStPageFlipMissing = The StPageFlip library was not found in the module. Redeploy/reinstall the module.
 
 #
-# Sample widget
+# Menu
 #
-MyWidget = My widget
-MyWidgetDescription = My widget description
+CataflipCatalog = Catalog
+CataflipView = Catalog view
+CataflipConfCatalog = Catalog setup
+CataflipConfPages = Pages setup
+
+#
+# Conf Catalog - General
+#
+CataflipGeneralConfig = General catalog settings
+CataflipCatalogTitle = Catalog title
+CataflipCatalogTitlePlaceholder = E.g.: 2025 Catalog
+CataflipCatalogLogo = Catalog logo
+CataflipCatalogLogoWaterSeal = Watermark for products
+CataflipProductsPerPage = Products per page (default)
+CataflipProducts = products
+CataflipContactInfo = Contact details
+CataflipContactInfoPlaceholder = Phone, email, website, WhatsApp... (shown in the footer and back cover)
+
+#
+# Conf Catalog - Categories
+#
+CataflipCategoryConfig = Catalog categories
+CataflipSubcategories = Subcategories
+CataflipOrder = Order
+CataflipLayout = Layout
+CataflipLayoutGrid4 = 4-product grid
+CataflipLayoutGrid6 = 6-product grid
+CataflipLayoutGrid8 = 8-product grid
+CataflipLayoutDetail = Detailed sheet
+CataflipSeparatorImage = Divider image
+CataflipHeaderImage = Header image
+CataflipHeaderTextColor = Header text color
+CataflipFooterImage = Footer image
+CataflipActive = Active
+CataflipNoCategories = No product categories configured. Create categories from Products > Tags/Categories.
+NoColor = No color assigned
+
+#
+# Conf Pages
+#
+CataflipPagesConfig = Pages setup
+CataflipPageType = Page type
+CataflipPageLabel = Name
+CataflipPageImage = Image
+CataflipPagePosition = Position
+CataflipPagePositionBefore = Before the products
+CataflipPagePositionAfter = After the products
+CataflipPageCover = Cover
+CataflipPageAbout = About us
+CataflipPageBackCover = Back cover
+CataflipPageCustom = Custom page
+CataflipNoPages = No pages configured
+CataflipAddPage = Add page
+CataflipPageLabelPlaceholder = E.g.: 2025 Catalog cover
+CataflipPageLinkedCategory = Linked category
+CataflipNoLinkedCategory = No linked category
+CataflipLinkedCategoryHelp = If you link a category, this page is inserted right after that section of the catalog.
+CataflipConfirmDelete = Are you sure you want to delete this page?
+CataflipPagesHelp = How do pages work?
+CataflipPagesHelpDesc = Static pages are designed by hand (cover, about us, back cover) and are combined with the automatically generated product pages.<br><br><strong>"Before" position:</strong> The page appears at the start of the catalog, before the product categories.<br><strong>"After" position:</strong> The page appears at the end, after all categories.<br><strong>Linked category:</strong> If you select a category, the page is inserted right after that specific section.<br><br><strong>Order:</strong> Controls the sequence between pages with the same position type.
+
+#
+# Catalog View
+#
+CataflipPreview = Catalog preview
+CataflipGeneratePDF = Generate PDF
+CataflipGeneratePDFWithPrices = Generate PDF with prices
+CataflipMaintenanceMessage = Our catalog is under maintenance. Please check back soon.
+CataflipCatalogStats = Catalog summary
+CataflipActiveCategories = Active categories
+CataflipTotalProducts = Products in catalog
+CataflipStaticPages = Static pages
+CataflipTotalPages = Total pages
+CataflipNoPublicURL = Public URL not configured. Set it in Setup > Cataflip.
+CataflipConfigureFirst = Configure the catalog categories and pages before viewing the preview.
+CataflipCacheStatus = Public catalog cache
+CataflipCacheNeverGenerated = Not generated yet
+CataflipRegenerateCache = Regenerate cache
+CataflipCachePurged = Public catalog cache purged. It will be regenerated on the next public visit.
+CataflipOptimizeImages = Optimize images
+CataflipOptimizingImages = Optimizing images, please wait...
+CataflipCatalogDescription = Meta description / Sharing text
+CataflipCatalogDescriptionPlaceholder = E.g.: Discover our catalog of tools and hardware. Find the best products at the best price.
+CataflipCatalogDescriptionHelp = This text appears in Google results and in the preview when the catalog link is shared on WhatsApp, Facebook, etc. Recommended: 120-160 characters.
+CataflipCatalogShareImage = Sharing image (Open Graph)
+CataflipCatalogShareImageHelp = Image shown when the catalog link is shared (WhatsApp, Facebook). Recommended size: 1200x630px. If not set, the catalog logo is used.
+
+CataflipPriceLinks = Temporary links with prices
+CataflipPriceLinksHelp = Each link shows the public catalog with prices (view only) until its expiry date. You can create several, each with its own duration, and revoke them separately.
+CataflipPriceLinkNew = New link
+CataflipPriceLinkLabel = Name
+CataflipPriceLinkLabelPlaceholder = E.g.: Perez Distributor
+CataflipPriceLinkDuration = Duration
+CataflipPriceLink24h = 24 hours
+CataflipPriceLink7d = 7 days
+CataflipPriceLink30d = 30 days
+CataflipPriceLinkCustom = Until date (choose)
+CataflipPriceLinkCreate = Create link
+CataflipPriceLinkState = Status
+CataflipPriceLinkExpires = Expires
+CataflipPriceLinkHits = Visits
+CataflipPriceLinkLastAccess = Last access
+CataflipPriceLinkStateActive = Active
+CataflipPriceLinkStateExpired = Expired
+CataflipPriceLinkStateRevoked = Revoked
+CataflipPriceLinkNone = No links yet.
+CataflipPriceLinkRenew = Renew
+CataflipPriceLinkRevoke = Revoke
+CataflipPriceLinkRevokeConfirm = Revoke this link? It will stop showing prices immediately.
+CataflipPriceLinkDeleteConfirm = Permanently delete this link?
+CataflipPriceLinkCreated = Link created
+CataflipPriceLinkRenewed = Link renewed
+CataflipPriceLinkRevoked = Link revoked
+CataflipPriceLinkDeleted = Link deleted
+CataflipPriceLinkInvalid = Enter a name and a valid duration or future date
+
+#
+# Product grouping (own relation, does not touch kits/stock)
+#
+CataflipGroupTab = Catalog grouping
+CataflipGroupNoStock = This grouping only organizes the catalog. It does not affect stock or Dolibarr kits.
+CataflipGroupParents = Grouped under
+CataflipGroupNoParents = This product is not a variant of another.
+CataflipGroupChildren = Products grouped under this product
+CataflipGroupNoChildren = No grouped products yet.
+CataflipGroupAdd = Add product:
+CataflipGroupAdded = Product added to the group
+CataflipGroupRemoved = Product removed from the group
+CataflipGroupRemoveConfirm = Remove this product from the group?
+CataflipGroupErrInvalid = Select a valid product
+CataflipGroupErrSameProduct = A product cannot be grouped with itself
+CataflipGroupErrChildIsParent = That product already has grouped products; the catalog supports a single level
+CataflipGroupErrParentIsChild = This product is already a variant of another; the catalog supports a single level
+CataflipGroupErrExists = That product is already in the group
+CataflipGroupErrSql = The change could not be saved
+
+#
+# Kit migration screen
+#
+CataflipMigrateTitle = Migrate kits to Catalog grouping
+CataflipMigrateIntro = Copies Dolibarr kit relations to the catalog grouping, which does not affect stock. Afterwards you can delete the already copied relations from the kits.
+CataflipMigrateStats = Status
+CataflipMigrateStatKits = Relations in Dolibarr kits
+CataflipMigrateStatCopied = Relations in Catalog grouping
+CataflipMigrateStatPending = Kits pending copy
+CataflipMigrateStatDeletable = Kits already copied (can be deleted)
+CataflipMigrateStep1 = Step 1. Copy kits to Catalog grouping
+CataflipMigrateStep1Help = Does not modify the kits. Can be repeated without duplicating.
+CataflipMigrateCopy = Copy kits
+CataflipMigrateStep2 = Step 2. Delete the already copied relations from kits
+CataflipMigrateStep2Help = Removes from Dolibarr kits only the relations copied in step 1, so they stop moving stock. This cannot be undone.
+CataflipMigrateDelete = Delete copied kits
+CataflipMigrateDeleteConfirm = Delete %s relations from Dolibarr kits? This cannot be undone.
+CataflipMigrateDone = Migration finished: %s copied, %s skipped
+CataflipMigrateKitsDeleted = %s relations deleted from kits
+CataflipMigrateError = Error running the operation
+
+#
+# Permissions
+#
+Permission61010001 = Catalog: view the catalog and the preview
+Permission61010002 = Catalog: configure title, logo, contact and sharing text
+Permission61010003 = Categories: configure order, layout, colors and images
+Permission61010004 = Pages: create, edit and delete static pages
+Permission61010005 = Grouping: view the tab on the product card
+Permission61010006 = Grouping: add and remove products from a group
+Permission61010007 = Maintenance: purge the cache and optimize images
+Permission61010008 = PDF: generate and download the PDF without prices
+Permission61010009 = Prices: view prices in the preview and generate the PDF with prices
+Permission61010010 = Price links: view the list
+Permission61010011 = Price links: create and renew
+Permission61010012 = Price links: revoke and delete

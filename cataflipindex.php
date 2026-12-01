@@ -55,16 +55,34 @@ dol_include_once('/cataflip/class/CataflipCache.class.php');
 // Translations
 $langs->loadLangs(array("products", "cataflip@cataflip"));
 
-// Access control
-// if (!$user->rights->cataflip->read) {
-// 	accessforbidden();
-// }
-
 // Parameters
 $action = GETPOST('action', 'aZ09');
 
-// Initialize generator
-$generator = new CataflipGenerator($db);
+// Access control: one permission per feature
+if (!$user->hasRight('cataflip', 'catalog', 'read')) {
+	accessforbidden();
+}
+$canMaintain = $user->hasRight('cataflip', 'maintenance', 'run');
+$canPdf = $user->hasRight('cataflip', 'pdf', 'generate');
+$canPrices = $user->hasRight('cataflip', 'prices', 'read');
+$canLinksRead = $user->hasRight('cataflip', 'pricelinks', 'read');
+$canLinksWrite = $user->hasRight('cataflip', 'pricelinks', 'write');
+$canLinksDelete = $user->hasRight('cataflip', 'pricelinks', 'delete');
+if (in_array($action, array('purgecache', 'optimizeimages'), true) && !$canMaintain) {
+	accessforbidden();
+}
+if ($action == 'buildpdf' && (!$canPdf || (GETPOST('price', 'int') == 1 && !$canPrices))) {
+	accessforbidden();
+}
+if (in_array($action, array('createpricelink', 'renewpricelink'), true) && !$canLinksWrite) {
+	accessforbidden();
+}
+if (in_array($action, array('revokepricelink', 'deletepricelink'), true) && !$canLinksDelete) {
+	accessforbidden();
+}
+
+// Initialize generator (the preview shows prices only to users who may see them)
+$generator = new CataflipGenerator($db, false, $canPrices);
 $stats = $generator->getStats();
 $cache = new CataflipCache($generator->upload_dir, $conf->entity);
 
@@ -377,6 +395,7 @@ if ($show_browser_pdf_buttons) {
 // ============================================================
 // SECTION 1a: MAINTENANCE
 // ============================================================
+if ($canMaintain) {
 print '<br>';
 print load_fiche_titre('Mantenimiento', '', '');
 print '<div class="opacitymedium" style="margin-bottom:8px;">Tareas para mantener al día el catálogo público y las fotos de los productos.</div>';
@@ -455,9 +474,12 @@ print '</div>';
 print '<div id="optimize-message" style="margin-top:8px; font-size:12px; color:#666;"></div>';
 print '</div>';
 
+}
+
 // ============================================================
 // SECTION 1c: SERVER-SIDE PDF
 // ============================================================
+if ($canPdf) {
 print '<br>';
 print load_fiche_titre('Generar PDF', '', '');
 print '<div class="opacitymedium" style="margin-bottom:8px;">Genera el catálogo en PDF desde el servidor y descárgalo cuando termine. Hay una versión sin precios y otra con precios.</div>';
@@ -465,6 +487,9 @@ print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td>Catálogo</td><td>Generar</td><td>Descarga</td><td>Progreso</td></tr>';
 // Download link and progress are filled by the polling script below
 foreach (array(0 => array('Catálogo PDF (sin precios)', 'Generar PDF'), 1 => array('Catálogo PDF (con precios)', 'Generar PDF con precios')) as $pdf_variant => $pdf_def) {
+	if ($pdf_variant == 1 && !$canPrices) {
+		continue;
+	}
 	print '<tr class="oddeven" id="pdf-panel-'.$pdf_variant.'">';
 	print '<td><strong>'.$pdf_def[0].'</strong></td>';
 	print '<td><a class="butAction" id="btn-build-pdf-'.$pdf_variant.'" href="'.$_SERVER["PHP_SELF"].'?action=buildpdf&price='.$pdf_variant.'&token='.newToken().'">'.$pdf_def[1].'</a></td>';
@@ -476,6 +501,8 @@ foreach (array(0 => array('Catálogo PDF (sin precios)', 'Generar PDF'), 1 => ar
 }
 print '</table>';
 
+}
+
 print '<style>@keyframes cataflip-spin { to { transform: rotate(360deg); } }</style>';
 
 
@@ -486,11 +513,13 @@ require_once DOL_DOCUMENT_ROOT.'/includes/tecnickcom/tcpdf/tcpdf_barcodes_2d.php
 $pl_base = !empty($public_url) ? $public_url : dol_buildpath('/cataflip/public/index.php', 2);
 $pl_base .= (strpos($pl_base, '?') === false ? '?' : '&').'pl=';
 
+if ($canLinksRead || $canLinksWrite || $canLinksDelete) {
 print '<br>';
 print load_fiche_titre($langs->trans("CataflipPriceLinks"), '', '');
 print '<div class="opacitymedium" style="margin-bottom:8px;">'.$langs->trans("CataflipPriceLinksHelp").'</div>';
 
 // Create form
+if ($canLinksWrite) {
 print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
 print '<input type="hidden" name="token" value="'.newToken().'">';
 print '<input type="hidden" name="action" value="createpricelink">';
@@ -506,6 +535,7 @@ $pl_duration_options = '<option value="h1">1 hora</option><option value="h3">3 h
 print '<select name="pl_duration" class="flat">'.$pl_duration_options.'</select> <input type="date" name="pl_date" class="flat" min="'.dol_print_date(dol_now() + 86400, '%Y-%m-%d').'">';
 print ' <input type="submit" class="button" value="'.dol_escape_htmltag($langs->trans("CataflipPriceLinkCreate")).'">';
 print '</td></tr></table></form><br>';
+}
 
 print '<script>
 function cataflipCopyLink(btn) {
@@ -520,6 +550,7 @@ function cataflipCopyLink(btn) {
 }
 </script>';
 // List
+if ($canLinksRead) {
 $pl_rows = $pricelinks->fetchAll();
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td>'.$langs->trans("CataflipPriceLinkLabel").'</td><td>'.$langs->trans("CataflipPriceLinkState").'</td><td>'.$langs->trans("CataflipPriceLinkExpires").'</td><td class="right">'.$langs->trans("CataflipPriceLinkHits").'</td><td>'.$langs->trans("CataflipPriceLinkLastAccess").'</td><td>'.$langs->trans("Link").'</td><td class="right">Acciones</td></tr>';
@@ -555,19 +586,25 @@ foreach ($pl_rows as $pl) {
 	print '<td class="right nowraponall">';
 	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'" style="display:inline;">';
 	print '<input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="plid" value="'.((int) $pl->rowid).'">';
-	print '<select name="pl_duration" class="flat">'.$pl_duration_options.'</select> ';
-	print '<input type="date" name="pl_date" class="flat" min="'.dol_print_date(dol_now() + 86400, '%Y-%m-%d').'"> ';
-	print '<button type="submit" name="action" value="renewpricelink" class="button smallpaddingimp">'.$langs->trans("CataflipPriceLinkRenew").'</button>';
-	if ($pl->status) {
+	if ($canLinksWrite) {
+		print '<select name="pl_duration" class="flat">'.$pl_duration_options.'</select> ';
+		print '<input type="date" name="pl_date" class="flat" min="'.dol_print_date(dol_now() + 86400, '%Y-%m-%d').'"> ';
+		print '<button type="submit" name="action" value="renewpricelink" class="button smallpaddingimp">'.$langs->trans("CataflipPriceLinkRenew").'</button>';
+	}
+	if ($canLinksDelete && $pl->status) {
 		print ' <button type="submit" name="action" value="revokepricelink" class="button smallpaddingimp" onclick="return confirm(\''.dol_escape_js($langs->trans("CataflipPriceLinkRevokeConfirm")).'\');">'.$langs->trans("CataflipPriceLinkRevoke").'</button>';
 	}
-	print ' <button type="submit" name="action" value="deletepricelink" class="button smallpaddingimp" onclick="return confirm(\''.dol_escape_js($langs->trans("CataflipPriceLinkDeleteConfirm")).'\');">'.$langs->trans("Delete").'</button>';
+	if ($canLinksDelete) {
+		print ' <button type="submit" name="action" value="deletepricelink" class="button smallpaddingimp" onclick="return confirm(\''.dol_escape_js($langs->trans("CataflipPriceLinkDeleteConfirm")).'\');">'.$langs->trans("Delete").'</button>';
+	}
 	print '</form></td>';
 	print '</tr>';
 }
 print '</table>';
+}
 
 print '<br>';
+}
 
 
 // ============================================================
@@ -725,6 +762,7 @@ print '<br>';
 // ============================================================
 // IMAGE OPTIMIZATION PROGRESS POLLING SCRIPT
 // ============================================================
+if ($canMaintain) {
 ?>
 <script>
 (function() {
@@ -808,6 +846,8 @@ print '<br>';
 })();
 </script>
 <?php
+}
+if ($canPdf) {
 ?>
 <script>
 (function() {
@@ -851,10 +891,12 @@ print '<br>';
 			.then(function(d) { render(v, d); })
 			.catch(function() {});
 	}
-	poll(0); poll(1);
+	poll(0);
+	<?php if ($canPrices) { ?>poll(1);<?php } ?>
 })();
 </script>
 <?php
+}
 
 // Page end
 llxFooter();

@@ -63,13 +63,21 @@ require_once dirname(__FILE__).'/class/CataflipCache.class.php';
 // Translations
 $langs->loadLangs(array("admin", "products", "categories", "cataflip@cataflip"));
 
-// Access control
-// if (!$user->rights->cataflip->cataflip->write) {
-// 	accessforbidden();
-// }
-
 // Parameters
 $action = GETPOST('action', 'aZ09');
+
+// Access control: general settings and categories have their own permission
+$canConfigCatalog = $user->hasRight('cataflip', 'catalog', 'write');
+$canConfigCategories = $user->hasRight('cataflip', 'categories', 'write');
+if (!$canConfigCatalog && !$canConfigCategories) {
+	accessforbidden();
+}
+if (in_array($action, array('update_general', 'delete_share_image'), true) && !$canConfigCatalog) {
+	accessforbidden();
+}
+if (in_array($action, array('update_category', 'delete_separator', 'delete_header', 'delete_footer'), true) && !$canConfigCategories) {
+	accessforbidden();
+}
 $cancel = GETPOST('cancel', 'aZ09');
 
 $error = 0;
@@ -397,6 +405,7 @@ print load_fiche_titre($langs->trans($page_name), '', 'object_cataflip@cataflip'
 // ============================================================
 // SECTION 1: GENERAL CONFIGURATION
 // ============================================================
+if ($canConfigCatalog) {
 print load_fiche_titre($langs->trans("CataflipGeneralConfig"), '', '');
 
 print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'" enctype="multipart/form-data">';
@@ -498,11 +507,13 @@ print '</div>';
 print '</form>';
 
 print '<br>';
+}
 
 
 // ============================================================
 // SECTION 2: CATEGORIES CONFIGURATION (INLINE EDITING)
 // ============================================================
+if ($canConfigCategories) {
 print load_fiche_titre($langs->trans("CataflipCategoryConfig"), '', '');
 
 // Fetch root categories (product categories with no parent)
@@ -720,6 +731,8 @@ if ($resql_cats) {
 	print '</table>';
 } else {
 	dol_print_error($db);
+}
+
 }
 
 

@@ -62,10 +62,10 @@ require_once dirname(__FILE__).'/class/CataflipCache.class.php';
 // Translations
 $langs->loadLangs(array("admin", "products", "categories", "cataflip@cataflip"));
 
-// Access control
-// if (!$user->rights->cataflip->write) {
-// 	accessforbidden();
-// }
+// Access control: this whole screen is "Páginas: configurar"
+if (!$user->hasRight('cataflip', 'pages', 'write')) {
+	accessforbidden();
+}
 
 // Parameters
 $action = GETPOST('action', 'aZ09');

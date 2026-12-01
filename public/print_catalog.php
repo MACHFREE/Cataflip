@@ -42,12 +42,16 @@ global $conf, $db, $langs, $user;
 if (empty($user->id)) {
 	die('Not authenticated');
 }
+if (!$user->hasRight('cataflip', 'pdf', 'generate')) {
+	http_response_code(403);
+	die('Forbidden');
+}
 
 $langs->loadLangs(array("cataflip@cataflip"));
 
 dol_include_once('/cataflip/class/Cataflipgenerator.class.php');
 
-$generator = new CataflipGenerator($db);
+$generator = new CataflipGenerator($db, false, $user->hasRight('cataflip', 'prices', 'read'));
 $num_pages = $generator->generate();
 
 if ($num_pages <= 0) {

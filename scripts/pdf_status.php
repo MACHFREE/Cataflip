@@ -50,6 +50,12 @@ $action = GETPOST('action', 'alpha');
 $price = GETPOST('price', 'int') == 1;
 $variant = $price ? 'price' : 'plain';
 
+// Needs the PDF permission, and the price permission for the priced variant
+if (!$user->hasRight('cataflip', 'pdf', 'generate') || ($price && !$user->hasRight('cataflip', 'prices', 'read'))) {
+	http_response_code(403);
+	die(json_encode(array('status' => 'error', 'message' => 'Forbidden')));
+}
+
 dol_include_once('/cataflip/class/CataflipPdfBuilder.class.php');
 
 $base = $conf->cataflip->multidir_output[$conf->entity];

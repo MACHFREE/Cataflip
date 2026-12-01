@@ -45,6 +45,10 @@ global $conf, $user;
 if (empty($user->id)) {
 	die(json_encode(array('status' => 'error', 'message' => 'Not authenticated')));
 }
+if (!$user->hasRight('cataflip', 'maintenance', 'run')) {
+	http_response_code(403);
+	die(json_encode(array('status' => 'error', 'message' => 'Forbidden')));
+}
 
 $action = GETPOST('action', 'alpha');
 

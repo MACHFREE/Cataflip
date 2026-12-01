@@ -1,4 +1,4 @@
-# Copyright (C) ---Put here your own copyright and developer email---
+# Copyright (C) 2026 JOSE ARMANDO MACHUCA
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -16,39 +16,209 @@
 #
 # Generic
 #
-
-# Module label 'ModuleMyModuleName'
-ModuleMyModuleName = MyModule
-# Module description 'ModuleMyModuleDesc'
-ModuleMyModuleDesc = MyModule description
-
-#
-# Admin page
-#
-MyModuleSetup = MyModule setup
-Settings = Settings
-MyModuleSetupPage = MyModule setup page
-MYMODULE_MYPARAM1 = My param 1
-MYMODULE_MYPARAM1Tooltip = My param 1 tooltip
-MYMODULE_MYPARAM2=My param 2
-MYMODULE_MYPARAM2Tooltip=My param 2 tooltip
-
+ModuleCataflipName = Cataflip - Catalogue numérique
+ModuleCataflipDesc = Générateur de catalogues numériques interactifs à partir des produits de Dolibarr
+CataflipSetup = Configuration de Cataflip
+CataflipSetupPage = Configuration technique du module Cataflip
 
 #
-# About page
+# Setup - API & Access
 #
-About = About
-MyModuleAbout = About MyModule
-MyModuleAboutPage = MyModule about page
+CataflipAPIAccess = API et accès public
+CataflipAPIUser = Utilisateur de l'API
+CataflipAPIToken = Jeton d'API
+CataflipAPITokenPlaceholder = Collez ici le jeton ou générez-en un nouveau
+CataflipGenerateToken = Générer un jeton
+CataflipUserNoToken = Cet utilisateur n'a pas de jeton d'API. Générez-en un depuis sa fiche utilisateur.
+TokenGenerated = Jeton généré avec succès
+CataflipPublicURL = URL publique du catalogue
+CataflipPublicEnabled = Accès public au catalogue
+CataflipPublicActive = Catalogue visible pour les clients
+CataflipPublicMaintenance = Catalogue en maintenance
+CataflipOpenCatalog = Ouvrir le catalogue
 
 #
-# Sample page
+# Setup - Diagnostic
 #
-MyModuleArea = Home MyModule
-MyPageName = My page name
+CataflipDiagnostic = Diagnostic du système
+CataflipInstalled = Installé
+CataflipNotInstalled = Non installé
+CataflipFlipbook = Flipbook web interactif
+CataflipStPageFlipDesc = Bibliothèque JavaScript pour l'effet de tourne de page dans le catalogue web
+CataflipStPageFlipMissing = La bibliothèque StPageFlip est introuvable dans le module. Redéployez/réinstallez le module.
 
 #
-# Sample widget
+# Menu
 #
-MyWidget = My widget
-MyWidgetDescription = My widget description
+CataflipCatalog = Catalogue
+CataflipView = Vue du catalogue
+CataflipConfCatalog = Config. catalogue
+CataflipConfPages = Config. pages
+
+#
+# Conf Catalog - General
+#
+CataflipGeneralConfig = Configuration générale du catalogue
+CataflipCatalogTitle = Titre du catalogue
+CataflipCatalogTitlePlaceholder = Ex : Catalogue 2025
+CataflipCatalogLogo = Logo du catalogue
+CataflipCatalogLogoWaterSeal = Filigrane pour les produits
+CataflipProductsPerPage = Produits par page (par défaut)
+CataflipProducts = produits
+CataflipContactInfo = Coordonnées
+CataflipContactInfoPlaceholder = Téléphone, e-mail, site web, WhatsApp... (affiché dans le pied de page et la quatrième de couverture)
+
+#
+# Conf Catalog - Categories
+#
+CataflipCategoryConfig = Catégories du catalogue
+CataflipSubcategories = Sous-catégories
+CataflipOrder = Ordre
+CataflipLayout = Mise en page
+CataflipLayoutGrid4 = Grille de 4 produits
+CataflipLayoutGrid6 = Grille de 6 produits
+CataflipLayoutGrid8 = Grille de 8 produits
+CataflipLayoutDetail = Fiche détaillée
+CataflipSeparatorImage = Image de séparation
+CataflipHeaderImage = Image d'en-tête
+CataflipHeaderTextColor = Couleur du texte d'en-tête
+CataflipFooterImage = Image de pied de page
+CataflipActive = Actif
+CataflipNoCategories = Aucune catégorie de produits configurée. Créez des catégories depuis Produits > Tags/Catégories.
+NoColor = Aucune couleur attribuée
+
+#
+# Conf Pages
+#
+CataflipPagesConfig = Configuration des pages
+CataflipPageType = Type de page
+CataflipPageLabel = Nom
+CataflipPageImage = Image
+CataflipPagePosition = Position
+CataflipPagePositionBefore = Avant les produits
+CataflipPagePositionAfter = Après les produits
+CataflipPageCover = Couverture
+CataflipPageAbout = Qui sommes-nous
+CataflipPageBackCover = Quatrième de couverture
+CataflipPageCustom = Page personnalisée
+CataflipNoPages = Aucune page configurée
+CataflipAddPage = Ajouter une page
+CataflipPageLabelPlaceholder = Ex : Couverture du catalogue 2025
+CataflipPageLinkedCategory = Catégorie liée
+CataflipNoLinkedCategory = Aucune catégorie liée
+CataflipLinkedCategoryHelp = Si vous liez une catégorie, cette page sera insérée juste après cette section du catalogue.
+CataflipConfirmDelete = Voulez-vous vraiment supprimer cette page ?
+CataflipPagesHelp = Comment fonctionnent les pages ?
+CataflipPagesHelpDesc = Les pages statiques sont conçues manuellement (couverture, qui sommes-nous, quatrième de couverture) et sont combinées avec les pages de produits générées automatiquement.<br><br><strong>Position « Avant » :</strong> La page apparaît au début du catalogue, avant les catégories de produits.<br><strong>Position « Après » :</strong> La page apparaît à la fin, après toutes les catégories.<br><strong>Catégorie liée :</strong> Si vous sélectionnez une catégorie, la page sera insérée juste après cette section précise.<br><br><strong>Ordre :</strong> Contrôle la séquence entre les pages ayant le même type de position.
+
+#
+# Catalog View
+#
+CataflipPreview = Aperçu du catalogue
+CataflipGeneratePDF = Générer le PDF
+CataflipGeneratePDFWithPrices = Générer le PDF avec les prix
+CataflipMaintenanceMessage = Notre catalogue est en maintenance. Revenez bientôt.
+CataflipCatalogStats = Résumé du catalogue
+CataflipActiveCategories = Catégories actives
+CataflipTotalProducts = Produits dans le catalogue
+CataflipStaticPages = Pages statiques
+CataflipTotalPages = Total des pages
+CataflipNoPublicURL = URL publique non configurée. Configurez-la dans Configuration > Cataflip.
+CataflipConfigureFirst = Configurez les catégories et les pages du catalogue avant d'afficher l'aperçu.
+CataflipCacheStatus = Cache du catalogue public
+CataflipCacheNeverGenerated = Pas encore généré
+CataflipRegenerateCache = Régénérer le cache
+CataflipCachePurged = Cache du catalogue public purgé. Il sera régénéré à la prochaine visite publique.
+CataflipOptimizeImages = Optimiser les images
+CataflipOptimizingImages = Optimisation des images, veuillez patienter...
+CataflipCatalogDescription = Méta-description / Texte de partage
+CataflipCatalogDescriptionPlaceholder = Ex : Découvrez notre catalogue d'outils et de quincaillerie. Trouvez les meilleurs produits au meilleur prix.
+CataflipCatalogDescriptionHelp = Ce texte apparaît dans les résultats Google et dans l'aperçu lorsque le lien du catalogue est partagé sur WhatsApp, Facebook, etc. Recommandé : 120 à 160 caractères.
+CataflipCatalogShareImage = Image de partage (Open Graph)
+CataflipCatalogShareImageHelp = Image affichée lors du partage du lien du catalogue (WhatsApp, Facebook). Taille recommandée : 1200x630 px. Si elle n'est pas définie, le logo du catalogue est utilisé.
+
+CataflipPriceLinks = Liens temporaires avec prix
+CataflipPriceLinksHelp = Chaque lien affiche le catalogue public avec les prix (lecture seule) jusqu'à sa date d'expiration. Vous pouvez en créer plusieurs, chacun avec sa durée, et les révoquer séparément.
+CataflipPriceLinkNew = Nouveau lien
+CataflipPriceLinkLabel = Nom
+CataflipPriceLinkLabelPlaceholder = Ex : Distributeur Pérez
+CataflipPriceLinkDuration = Durée
+CataflipPriceLink24h = 24 heures
+CataflipPriceLink7d = 7 jours
+CataflipPriceLink30d = 30 jours
+CataflipPriceLinkCustom = Jusqu'à la date (choisir)
+CataflipPriceLinkCreate = Créer le lien
+CataflipPriceLinkState = Statut
+CataflipPriceLinkExpires = Expire
+CataflipPriceLinkHits = Visites
+CataflipPriceLinkLastAccess = Dernier accès
+CataflipPriceLinkStateActive = Actif
+CataflipPriceLinkStateExpired = Expiré
+CataflipPriceLinkStateRevoked = Révoqué
+CataflipPriceLinkNone = Aucun lien pour le moment.
+CataflipPriceLinkRenew = Renouveler
+CataflipPriceLinkRevoke = Révoquer
+CataflipPriceLinkRevokeConfirm = Révoquer ce lien ? Il cessera immédiatement d'afficher les prix.
+CataflipPriceLinkDeleteConfirm = Supprimer définitivement ce lien ?
+CataflipPriceLinkCreated = Lien créé
+CataflipPriceLinkRenewed = Lien renouvelé
+CataflipPriceLinkRevoked = Lien révoqué
+CataflipPriceLinkDeleted = Lien supprimé
+CataflipPriceLinkInvalid = Indiquez un nom et une durée ou une date future valides
+
+#
+# Product grouping (own relation, does not touch kits/stock)
+#
+CataflipGroupTab = Regroupement catalogue
+CataflipGroupNoStock = Ce regroupement organise uniquement le catalogue. Il n'affecte ni le stock ni les kits de Dolibarr.
+CataflipGroupParents = Regroupé sous
+CataflipGroupNoParents = Ce produit n'est pas une variante d'un autre.
+CataflipGroupChildren = Produits regroupés sous ce produit
+CataflipGroupNoChildren = Aucun produit regroupé pour le moment.
+CataflipGroupAdd = Ajouter un produit :
+CataflipGroupAdded = Produit ajouté au groupe
+CataflipGroupRemoved = Produit retiré du groupe
+CataflipGroupRemoveConfirm = Retirer ce produit du groupe ?
+CataflipGroupErrInvalid = Sélectionnez un produit valide
+CataflipGroupErrSameProduct = Un produit ne peut pas être regroupé avec lui-même
+CataflipGroupErrChildIsParent = Ce produit a déjà des produits regroupés ; le catalogue n'admet qu'un seul niveau
+CataflipGroupErrParentIsChild = Ce produit est déjà une variante d'un autre ; le catalogue n'admet qu'un seul niveau
+CataflipGroupErrExists = Ce produit est déjà dans le groupe
+CataflipGroupErrSql = La modification n'a pas pu être enregistrée
+
+#
+# Kit migration screen
+#
+CataflipMigrateTitle = Migrer les kits vers le Regroupement catalogue
+CataflipMigrateIntro = Copie les relations de kits de Dolibarr vers le regroupement du catalogue, qui n'affecte pas le stock. Ensuite, vous pouvez supprimer des kits les relations déjà copiées.
+CataflipMigrateStats = État
+CataflipMigrateStatKits = Relations dans les kits Dolibarr
+CataflipMigrateStatCopied = Relations dans le Regroupement catalogue
+CataflipMigrateStatPending = Kits à copier
+CataflipMigrateStatDeletable = Kits déjà copiés (supprimables)
+CataflipMigrateStep1 = Étape 1. Copier les kits vers le Regroupement catalogue
+CataflipMigrateStep1Help = Ne modifie pas les kits. Peut être répété sans doublons.
+CataflipMigrateCopy = Copier les kits
+CataflipMigrateStep2 = Étape 2. Supprimer des kits ce qui est déjà copié
+CataflipMigrateStep2Help = Retire des kits Dolibarr uniquement les relations copiées à l'étape 1, afin qu'ils ne déplacent plus le stock. Irréversible.
+CataflipMigrateDelete = Supprimer les kits copiés
+CataflipMigrateDeleteConfirm = Supprimer %s relations des kits Dolibarr ? Cette action est irréversible.
+CataflipMigrateDone = Migration terminée : %s copiées, %s ignorées
+CataflipMigrateKitsDeleted = %s relations supprimées des kits
+CataflipMigrateError = Erreur lors de l'exécution de l'opération
+
+#
+# Permissions
+#
+Permission61010001 = Catalogue : voir le catalogue et l'aperçu
+Permission61010002 = Catalogue : configurer titre, logo, contact et texte de partage
+Permission61010003 = Catégories : configurer ordre, mise en page, couleurs et images
+Permission61010004 = Pages : créer, modifier et supprimer les pages statiques
+Permission61010005 = Regroupement : voir l'onglet sur la fiche produit
+Permission61010006 = Regroupement : ajouter et retirer des produits d'un groupe
+Permission61010007 = Maintenance : purger le cache et optimiser les images
+Permission61010008 = PDF : générer et télécharger le PDF sans prix
+Permission61010009 = Prix : voir les prix dans l'aperçu et générer le PDF avec prix
+Permission61010010 = Liens avec prix : voir la liste
+Permission61010011 = Liens avec prix : créer et renouveler
+Permission61010012 = Liens avec prix : révoquer et supprimer

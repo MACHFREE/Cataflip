@@ -45,7 +45,7 @@ class modCataflip extends DolibarrModules
 
 		// Id for module (must be unique).
 		// Use here a free id (See in Home -> System information -> Dolibarr for list of used modules id).
-		$this->numero = 500000; // TODO Go on page https://wiki.dolibarr.org/index.php/List_of_modules_id to reserve an id number for your module
+		$this->numero = 610100; // Unique module id (500000 was shared with the rutega module and made their permission ids collide)
 
 		// Key text used to identify module (for permissions, menus, etc...)
 		$this->rights_class = 'cataflip';
@@ -176,6 +176,8 @@ class modCataflip extends DolibarrModules
 
 		// Array to add new pages in new tabs
 		$this->tabs = array();
+		// Catalog grouping tab on the product card (own table, never touches kits/stock)
+		$this->tabs[] = array('data' => 'product:+cataflipgroup:CataflipGroupTab,CataflipGroup,/cataflip/class/CataflipGroup.class.php,nbForTab:cataflip@cataflip:$user->hasRight("cataflip", "grouping", "read"):/cataflip/product_group.php?id=__ID__');
 		// Example:
 		// $this->tabs[] = array('data'=>'objecttype:+tabname1:Title1:mylangfile@cataflip:$user->hasRight('cataflip', 'read'):/cataflip/mynewtab1.php?id=__ID__');  					// To add a new tab identified by code tabname1
 		// $this->tabs[] = array('data'=>'objecttype:+tabname2:SUBSTITUTION_Title2:mylangfile@cataflip:$user->hasRight('othermodule', 'read'):/cataflip/mynewtab2.php?id=__ID__',  	// To add another new tab identified by code tabname2. Label will be result of calling all substitution functions on 'Title2' key.
@@ -275,22 +277,20 @@ class modCataflip extends DolibarrModules
 		$r = 0;
 		// Add here entries to declare new permissions
 		/* BEGIN MODULEBUILDER PERMISSIONS */
-		$this->rights[$r][0] = $this->numero . sprintf('%02d', (0 * 10) + 0 + 1);
-		$this->rights[$r][1] = 'Read Cataflip object of Cataflip';
-		$this->rights[$r][4] = 'cataflip';
-		$this->rights[$r][5] = 'read';
-		$r++;
-		$this->rights[$r][0] = $this->numero . sprintf('%02d', (0 * 10) + 1 + 1);
-		$this->rights[$r][1] = 'Update Cataflip object of Cataflip';
-		$this->rights[$r][4] = 'cataflip';
-		$this->rights[$r][5] = 'write';
-		$r++;
-		// $this->rights[$r][0] = $this->numero . sprintf('%02d', (0 * 10) + 2 + 1);
-		// $this->rights[$r][1] = 'Delete Cataflip object of Cataflip';
-		// $this->rights[$r][4] = 'cataflip';
-		// $this->rights[$r][5] = 'delete';
-		// $r++;
-		
+		// Labels come from the lang key 'Permission<id>' (langs/*/cataflip.lang). [3] = granted by default.
+		$this->rights[$r++] = array(0 => $this->numero . '01', 1 => 'Permission1', 3 => 1, 4 => 'catalog', 5 => 'read');
+		$this->rights[$r++] = array(0 => $this->numero . '02', 1 => 'Permission2', 3 => 0, 4 => 'catalog', 5 => 'write');
+		$this->rights[$r++] = array(0 => $this->numero . '03', 1 => 'Permission3', 3 => 0, 4 => 'categories', 5 => 'write');
+		$this->rights[$r++] = array(0 => $this->numero . '04', 1 => 'Permission4', 3 => 0, 4 => 'pages', 5 => 'write');
+		$this->rights[$r++] = array(0 => $this->numero . '05', 1 => 'Permission5', 3 => 1, 4 => 'grouping', 5 => 'read');
+		$this->rights[$r++] = array(0 => $this->numero . '06', 1 => 'Permission6', 3 => 0, 4 => 'grouping', 5 => 'write');
+		$this->rights[$r++] = array(0 => $this->numero . '07', 1 => 'Permission7', 3 => 0, 4 => 'maintenance', 5 => 'run');
+		$this->rights[$r++] = array(0 => $this->numero . '08', 1 => 'Permission8', 3 => 0, 4 => 'pdf', 5 => 'generate');
+		$this->rights[$r++] = array(0 => $this->numero . '09', 1 => 'Permission9', 3 => 0, 4 => 'prices', 5 => 'read');
+		$this->rights[$r++] = array(0 => $this->numero . '10', 1 => 'Permission10', 3 => 0, 4 => 'pricelinks', 5 => 'read');
+		$this->rights[$r++] = array(0 => $this->numero . '11', 1 => 'Permission11', 3 => 0, 4 => 'pricelinks', 5 => 'write');
+		$this->rights[$r++] = array(0 => $this->numero . '12', 1 => 'Permission12', 3 => 0, 4 => 'pricelinks', 5 => 'delete');
+
 		/* END MODULEBUILDER PERMISSIONS */
 
 		// Main menu entries to add
@@ -373,7 +373,7 @@ class modCataflip extends DolibarrModules
 			'langs'=>'cataflip@cataflip',
 			'position'=>1000+$r,
 			'enabled'=>'$conf->cataflip->enabled',
-			'perms'=>'$user->rights->cataflip->cataflip->read',
+			'perms'=>'$user->hasRight("cataflip", "catalog", "read")',
 			'target'=>'',
 			'user'=>2,
 		);
@@ -388,7 +388,7 @@ class modCataflip extends DolibarrModules
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
 			'enabled'=>'$conf->cataflip->enabled',
-			'perms'=>'$user->rights->cataflip->cataflip->read',
+			'perms'=>'$user->hasRight("cataflip", "catalog", "read")',
             'target'=>'',
             'user'=>2,
         );
@@ -402,7 +402,7 @@ class modCataflip extends DolibarrModules
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
 			'enabled'=>'$conf->cataflip->enabled',
-			'perms'=>'$user->rights->cataflip->cataflip->write',
+			'perms'=>'$user->hasRight("cataflip", "catalog", "write") || $user->hasRight("cataflip", "categories", "write")',
             'target'=>'',
             'user'=>2
         );
@@ -417,7 +417,7 @@ class modCataflip extends DolibarrModules
             'langs'=>'cataflip@cataflip',
             'position'=>1000+$r,
 			'enabled'=>'$conf->cataflip->enabled',
-			'perms'=>'$user->rights->cataflip->cataflip->write',
+			'perms'=>'$user->hasRight("cataflip", "pages", "write")',
             'target'=>'',
             'user'=>2
         );

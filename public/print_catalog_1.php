@@ -59,6 +59,9 @@ if ($cataflip_pdf_token !== '') {
 	}
 } elseif (empty($user->id)) {
 	die('Not authenticated');
+} elseif (!$user->hasRight('cataflip', 'pdf', 'generate')) {
+	http_response_code(403);
+	die('Forbidden');
 }
 
 $langs->loadLangs(array("cataflip@cataflip"));
@@ -68,7 +71,7 @@ dol_include_once('/cataflip/class/Cataflipgenerator.class.php');
 
 // Prices are hidden by default (e.g. a catalog handed out to a distributor's own
 // customers); append &price=1 (or &price=yes) to get the priced PDF instead.
-$show_prices = in_array(GETPOST('price', 'aZ09'), array('1', 'yes'), true);
+$show_prices = in_array(GETPOST('price', 'aZ09'), array('1', 'yes'), true) && $user->hasRight('cataflip', 'prices', 'read');
 if ($token_data) {
 	$show_prices = $token_data['show_prices']; // fixed when the token was issued
 }

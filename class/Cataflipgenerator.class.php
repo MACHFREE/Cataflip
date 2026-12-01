@@ -690,10 +690,10 @@ class CataflipGenerator extends CommonObject
 	    $child_ids = array(); // IDs of child products to exclude
 
 	    // First pass: get all child product IDs in this category
-	    $sql_children = "SELECT DISTINCT pa.fk_product_fils";
-	    $sql_children .= " FROM ".MAIN_DB_PREFIX."product_association as pa";
-	    $sql_children .= " INNER JOIN ".MAIN_DB_PREFIX."categorie_product as cp ON cp.fk_product = pa.fk_product_fils";
-	    $sql_children .= " WHERE cp.fk_categorie = ".((int) $category_id);
+	    $sql_children = "SELECT DISTINCT pa.fk_product_child as fk_product_fils";
+	    $sql_children .= " FROM ".MAIN_DB_PREFIX."cataflip_group as pa";
+	    $sql_children .= " INNER JOIN ".MAIN_DB_PREFIX."categorie_product as cp ON cp.fk_product = pa.fk_product_child";
+	    $sql_children .= " WHERE pa.entity = ".((int) $this->entity)." AND cp.fk_categorie = ".((int) $category_id);
 	    $resql_children = $this->db->query($sql_children);
 	    if ($resql_children) {
 	        while ($obj = $this->db->fetch_object($resql_children)) {
@@ -786,11 +786,11 @@ class CataflipGenerator extends CommonObject
 	    $variants = array();
 
 	    $sql = "SELECT p.rowid, p.ref, p.label, p.description, p.price, p.price_ttc, p.fk_unit";
-	    $sql .= " FROM ".MAIN_DB_PREFIX."product_association as pa";
-	    $sql .= " INNER JOIN ".MAIN_DB_PREFIX."product as p ON p.rowid = pa.fk_product_fils";
-	    $sql .= " WHERE pa.fk_product_pere = ".((int) $product_id);
+	    $sql .= " FROM ".MAIN_DB_PREFIX."cataflip_group as pa";
+	    $sql .= " INNER JOIN ".MAIN_DB_PREFIX."product as p ON p.rowid = pa.fk_product_child";
+	    $sql .= " WHERE pa.entity = ".((int) $this->entity)." AND pa.fk_product_parent = ".((int) $product_id);
 	    $sql .= " AND p.tosell = 1";
-	    $sql .= " ORDER BY p.label ASC";
+	    $sql .= " ORDER BY pa.rang ASC, p.label ASC";
 
 	    $resql = $this->db->query($sql);
 	    if ($resql) {
@@ -958,8 +958,8 @@ class CataflipGenerator extends CommonObject
 	 */
 	public function isChildProduct($product_id)
 	{
-	    $sql = "SELECT COUNT(*) as nb FROM ".MAIN_DB_PREFIX."product_association";
-	    $sql .= " WHERE fk_product_fils = ".((int) $product_id);
+	    $sql = "SELECT COUNT(*) as nb FROM ".MAIN_DB_PREFIX."cataflip_group";
+	    $sql .= " WHERE entity = ".((int) $this->entity)." AND fk_product_child = ".((int) $product_id);
 	    $resql = $this->db->query($sql);
 	    if ($resql) {
 	        $obj = $this->db->fetch_object($resql);
